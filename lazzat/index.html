@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lazzat | Uzbek & Mediterranean Cuisine in Hanover Park, IL</title>
+<meta name="description" content="Lazzat is a family-run halal Uzbek and Mediterranean restaurant in Hanover Park, IL. Tandoor bread, plov, kebabs and samsa, made from scratch daily. Dine in, pickup and delivery.">
+<meta property="og:title" content="Lazzat | Uzbek &amp; Mediterranean Cuisine">
+<meta property="og:description" content="Family-run halal Uzbek kitchen in Hanover Park, IL. Tandoor bread, plov, kebabs and samsa, made from scratch daily.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/plov.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b08'/%3E%3Cpolygon points='32,8 36.9,20.1 49,15 43.9,27.1 56,32 43.9,36.9 49,49 36.9,43.9 32,56 27.1,43.9 15,49 20.1,36.9 8,32 20.1,27.1 15,15 27.1,20.1' fill='%23e8551f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SVG defs: Timurid arch clip + 8-point girih star -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="archClip" clipPathUnits="objectBoundingBox">
+      <path d="M0,1 L0,0.38 C0,0.16 0.17,0.045 0.5,0 C0.83,0.045 1,0.16 1,0.38 L1,1 Z"></path>
+    </clipPath>
+    <symbol id="star8" viewBox="0 0 100 100">
+      <polygon points="100,50 74.9,60.3 85.4,85.4 60.3,74.9 50,100 39.7,74.9 14.6,85.4 25.1,60.3 0,50 25.1,39.7 14.6,14.6 39.7,25.1 50,0 60.3,25.1 85.4,14.6 74.9,39.7"></polygon>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Preloader: suzani/chekich medallion draws in, then arch curtain lifts -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-medallion" viewBox="0 0 120 120" fill="none">
+    <circle class="med-outer" cx="60" cy="60" r="52" stroke="var(--turquoise)" stroke-width="1.5" stroke-dasharray="6 5"></circle>
+    <circle class="med-ring" cx="60" cy="60" r="40" stroke="var(--turquoise)" stroke-width="1"></circle>
+    <g class="med-dots" fill="var(--ember)">
+      <circle cx="60" cy="28" r="3.2"></circle>
+      <circle cx="82.6" cy="37.4" r="3.2"></circle>
+      <circle cx="92" cy="60" r="3.2"></circle>
+      <circle cx="82.6" cy="82.6" r="3.2"></circle>
+      <circle cx="60" cy="92" r="3.2"></circle>
+      <circle cx="37.4" cy="82.6" r="3.2"></circle>
+      <circle cx="28" cy="60" r="3.2"></circle>
+      <circle cx="37.4" cy="37.4" r="3.2"></circle>
+    </g>
+    <use class="med-star" href="#star8" x="38" y="38" width="44" height="44" fill="var(--turquoise)"></use>
+  </svg>
+  <div class="loader-word">
+    <span>L</span><span>A</span><span>Z</span><span>Z</span><span>A</span><span>T</span>
+  </div>
+  <p class="loader-sub">"Lazzat" is Uzbek for delight</p>
+</div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top">LAZZAT<svg class="brand-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#dishes">Dishes</a>
+    <a href="#tandoor">Tandoor</a>
+    <a href="#menu">Menu</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="nav-phone" href="tel:+18478936069">(847) 893-6069</a>
+    <a class="btn btn-primary btn-sm magnetic" href="https://www.toasttab.com/local/order/lazzat-uz-llc-670-wise-rd" target="_blank" rel="noopener">Order online</a>
+  </div>
+  <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#dishes">Dishes</a>
+  <a href="#tandoor">Tandoor</a>
+  <a href="#menu">Menu</a>
+  <a href="#visit">Visit</a>
+  <a class="btn btn-primary" href="https://www.toasttab.com/local/order/lazzat-uz-llc-670-wise-rd" target="_blank" rel="noopener">Order online</a>
+  <a class="mobile-phone" href="tel:+18478936069">(847) 893-6069</a>
+</div>
+
+<main id="top">
+
+  <!-- Hero: fullscreen video of their real plov, brought to life -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <video id="heroVideo" class="hero-video" poster="assets/plov.jpg" muted loop playsinline autoplay preload="auto">
+        <source src="assets/video/hero-plov.mp4" type="video/mp4">
+      </video>
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="hero-copy">
+      <p class="hero-eyebrow">O'zbek oshxonasi · Halal</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Osh. Non. <em>Olov.</em></span></span>
+        <span class="line hero-translate"><span>Plov. Bread. Fire.</span></span>
+      </h1>
+      <p class="hero-sub">Family-run Uzbek and Mediterranean kitchen in Hanover Park. Everything from scratch, every day.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary magnetic" href="https://www.toasttab.com/local/order/lazzat-uz-llc-670-wise-rd" target="_blank" rel="noopener">Order online</a>
+        <a class="btn btn-ghost" href="#menu">See the menu</a>
+      </div>
+    </div>
+    <div class="hero-chip">
+      <strong>4.6 <svg class="chip-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg></strong>
+      <span>440+ ratings on Uber Eats</span>
+    </div>
+  </section>
+
+  <!-- Girih pattern band -->
+  <div class="pattern-band" aria-hidden="true"></div>
+
+  <!-- Marquee: bilingual dish names -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Osh <i>plov</i></span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Non <i>tandoor bread</i></span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Somsa</span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Lag'mon <i>pulled noodles</i></span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Kabob</span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Choy <i>green tea</i></span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Osh <i>plov</i></span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Non <i>tandoor bread</i></span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Somsa</span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Lag'mon <i>pulled noodles</i></span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Kabob</span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+      <span>Choy <i>green tea</i></span><svg viewBox="0 0 100 100"><use href="#star8"></use></svg>
+    </div>
+  </div>
+
+  <!-- Signature dishes -->
+  <section class="dishes" id="dishes">
+    <div class="section-head">
+      <p class="section-eyebrow">Milliy taomlar</p>
+      <h2 class="reveal-lines">From the kazan and the coals</h2>
+    </div>
+    <div class="dish-grid">
+      <article class="dish dish-lg">
+        <div class="dish-img" data-parallax>
+          <video class="dish-video" data-inview-video poster="assets/lamb-chops.jpg" muted loop playsinline preload="none">
+            <source src="assets/video/lamb-chops.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="dish-meta">
+          <p class="dish-uz">qo'zi kabob</p>
+          <h3>Lamb Chops</h3>
+          <p>Marinated overnight, grilled over open flame, served on saffron rice.</p>
+          <span class="price">$28</span>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-img" data-parallax><img src="assets/samsa.jpg" alt="Fresh samsa from the tandoor" loading="lazy"></div>
+        <div class="dish-meta">
+          <p class="dish-uz">tandir somsa</p>
+          <h3>Tandoor Samsa</h3>
+          <p>Flaky pastry, hand-folded around spiced beef, baked on the tandoor wall.</p>
+          <span class="price">$4</span>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-img" data-parallax><img src="assets/kebab-skewers.jpg" alt="Kebab skewers over rice" loading="lazy"></div>
+        <div class="dish-meta">
+          <p class="dish-uz">aralash kabob</p>
+          <h3>Mix Kebab Plate</h3>
+          <p>Three skewers, ground beef, chicken and beef, with rice and achichuk.</p>
+          <span class="price">$26</span>
+        </div>
+      </article>
+      <article class="dish dish-wide">
+        <div class="dish-img" data-parallax><img src="assets/beef-plate.jpg" alt="Qovurma beef with fries and fresh vegetables" loading="lazy"></div>
+        <div class="dish-meta">
+          <p class="dish-uz">qovurma</p>
+          <h3>Qavurma</h3>
+          <p>Seared beef with onions and peppers, the way it is made in Tashkent.</p>
+          <span class="price">$15</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Tandoor story: video inside a Timurid arch -->
+  <section class="tandoor" id="tandoor">
+    <div class="tandoor-copy">
+      <h2 class="reveal-lines">The tandoor is lit before the doors open</h2>
+      <p>Every morning our baker slaps fresh non dough onto the clay wall of the tandoor. By the time the first guest sits down, the bread basket is still warm. It comes with hot green tea, choyxona style: that is how every Uzbek meal begins.</p>
+      <a class="btn btn-ghost" href="#visit">Come for breakfast</a>
+    </div>
+    <div class="tandoor-media">
+      <div class="arch-frame" data-parallax>
+        <video class="arch-video" data-inview-video poster="assets/breakfast-tea.jpg" muted loop playsinline preload="none">
+          <source src="assets/video/tandoor-tea.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="tandoor-img" data-parallax><img src="assets/blinchiki.jpg" alt="Blinchiki crepes with sour cream and cheese" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- Menu highlights -->
+  <section class="menu" id="menu">
+    <div class="section-head">
+      <p class="section-eyebrow">Menyu</p>
+      <h2 class="reveal-lines">The menu, briefly</h2>
+      <p class="section-sub">A few favorites. The full menu is longer, come hungry.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-group">
+        <h3>Sho'rvalar <span>Soups</span></h3>
+        <ul>
+          <li><span>Sho'rva, lamb and vegetables</span><b>$12</b></li>
+          <li><span>Mastava, Uzbek rice soup</span><b>$12</b></li>
+          <li><span>Chuchvara, mini dumplings in broth</span><b>$12</b></li>
+          <li><span>Ko'za sho'rva, baked in a clay pot</span><b>$15</b></li>
+        </ul>
+      </div>
+      <div class="menu-group">
+        <h3>Kaboblar <span>Kebabs</span></h3>
+        <ul>
+          <li><span>Ground beef kebab plate</span><b>$16</b></li>
+          <li><span>Beef kebab plate</span><b>$20</b></li>
+          <li><span>Lamb kebab plate</span><b>$24</b></li>
+          <li><span>Mix kebab, three skewers</span><b>$26</b></li>
+        </ul>
+      </div>
+      <div class="menu-group">
+        <h3>Qozondan <span>From the kazan</span></h3>
+        <ul>
+          <li><span>Uzbek pilaf with lamb</span><b>$16</b></li>
+          <li><span>Lag'mon, handmade noodles</span><b>$15</b></li>
+          <li><span>Chicken tabaka</span><b>$15</b></li>
+          <li><span>Tandir go'sht, slow lamb</span><b>$25</b></li>
+        </ul>
+      </div>
+      <div class="menu-group">
+        <h3>Salatlar <span>Salads &amp; fish</span></h3>
+        <ul>
+          <li><span>Achichuk tomato salad</span><b>$5</b></li>
+          <li><span>Morkovcha carrot salad</span><b>$5</b></li>
+          <li><span>Grilled salmon plate</span><b>$18</b></li>
+          <li><span>Fried branzino</span><b>$20</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="menu-cta">
+      <a class="btn btn-primary magnetic" href="https://www.toasttab.com/local/order/lazzat-uz-llc-670-wise-rd" target="_blank" rel="noopener">Order online</a>
+      <a class="btn btn-ghost" href="https://www.doordash.com/store/lazzat-hanover-park-25572990/" target="_blank" rel="noopener">DoorDash delivery</a>
+    </div>
+  </section>
+
+  <!-- Juma plov band -->
+  <section class="friday">
+    <h2 class="friday-title reveal-lines">Juma plov</h2>
+    <p>Friday is plov day. Lunch plov for $10, cooked in one big kazan. When the kazan is empty, it is empty. Come early.</p>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews">
+    <div class="section-head">
+      <h2 class="reveal-lines">What guests say</h2>
+    </div>
+    <div class="review-grid">
+      <blockquote class="review">
+        <p>"The Uzbek plov is the best I have ever had. Real deal."</p>
+        <cite><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg>Google review</cite>
+      </blockquote>
+      <blockquote class="review">
+        <p>"Staff is attentive and respectful. Cozy place, food is consistently good."</p>
+        <cite><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg>Google review</cite>
+      </blockquote>
+      <blockquote class="review">
+        <p>"Great spot for Eastern cuisine lovers. Calm environment, fresh bread."</p>
+        <cite><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg>Yelp review</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="visit" id="visit">
+    <div class="visit-info">
+      <h2 class="reveal-lines">Xush kelibsiz. Come see us</h2>
+      <div class="visit-rows">
+        <div class="visit-row">
+          <h4>Address</h4>
+          <p>670 Wise Rd<br>Hanover Park, IL 60133<br>Free parking at the door</p>
+        </div>
+        <div class="visit-row">
+          <h4>Hours</h4>
+          <p>Open every day<br>10 AM to 11 PM</p>
+        </div>
+        <div class="visit-row">
+          <h4>Contact</h4>
+          <p><a href="tel:+18478936069">(847) 893-6069</a><br><a href="https://www.instagram.com/lazzat_chicago/" target="_blank" rel="noopener">@lazzat_chicago</a></p>
+        </div>
+        <div class="visit-row">
+          <h4>Good to know</h4>
+          <p>Zabiha halal<br>Catering available</p>
+        </div>
+      </div>
+      <div class="visit-cta">
+        <a class="btn btn-primary magnetic" href="https://maps.google.com/?q=Lazzat,+670+Wise+Rd,+Hanover+Park,+IL+60133" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn btn-ghost" href="tel:+18478936069">Call the restaurant</a>
+      </div>
+    </div>
+    <div class="visit-media">
+      <div class="visit-img" data-parallax><img src="assets/exterior.jpg" alt="Lazzat restaurant storefront on Wise Road" loading="lazy"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="pattern-band" aria-hidden="true"></div>
+
+<footer class="footer">
+  <div class="footer-brand">LAZZAT<svg class="brand-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg></div>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/lazzat_chicago/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/p/Lazzat-Chicago-100095692022307/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.toasttab.com/local/order/lazzat-uz-llc-670-wise-rd" target="_blank" rel="noopener">Toast pickup</a>
+    <a href="https://www.doordash.com/store/lazzat-hanover-park-25572990/" target="_blank" rel="noopener">DoorDash</a>
+    <a href="https://www.grubhub.com/restaurant/lazzat-670-wise-rd-hanover-park/6694832" target="_blank" rel="noopener">Grubhub</a>
+  </div>
+  <p class="footer-note">© 2026 Lazzat. 670 Wise Rd, Hanover Park, IL 60133</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
