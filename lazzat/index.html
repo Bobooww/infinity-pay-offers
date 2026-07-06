@@ -9,14 +9,14 @@
 <meta property="og:description" content="Family-run halal Uzbek kitchen in Hanover Park, IL. Tandoor bread, plov, kebabs and samsa, made from scratch daily.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/plov.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b08'/%3E%3Cpolygon points='32,8 36.9,20.1 49,15 43.9,27.1 56,32 43.9,36.9 49,49 36.9,43.9 32,56 27.1,43.9 15,49 20.1,36.9 8,32 20.1,27.1 15,15 27.1,20.1' fill='%23e8551f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5eddd'/%3E%3Cpolygon points='32,8 36.9,20.1 49,15 43.9,27.1 56,32 43.9,36.9 49,49 36.9,43.9 32,56 27.1,43.9 15,49 20.1,36.9 8,32 20.1,27.1 15,15 27.1,20.1' fill='%2321529e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- SVG defs: Timurid arch clip + 8-point girih star -->
+<!-- SVG defs: Timurid arch clip + girih star -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <clipPath id="archClip" clipPathUnits="objectBoundingBox">
@@ -25,25 +25,69 @@
     <symbol id="star8" viewBox="0 0 100 100">
       <polygon points="100,50 74.9,60.3 85.4,85.4 60.3,74.9 50,100 39.7,74.9 14.6,85.4 25.1,60.3 0,50 25.1,39.7 14.6,14.6 39.7,25.1 50,0 60.3,25.1 85.4,14.6 74.9,39.7"></polygon>
     </symbol>
+    <symbol id="anor" viewBox="0 0 40 40">
+      <path d="M13,13 L16,5 L20,10 L24,5 L27,13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+      <circle cx="20" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <circle cx="16" cy="22" r="1.6" fill="currentColor"></circle>
+      <circle cx="24" cy="22" r="1.6" fill="currentColor"></circle>
+      <circle cx="20" cy="28" r="1.6" fill="currentColor"></circle>
+    </symbol>
+    <!-- islimi / ram's-horn curl sprig -->
+    <symbol id="sprig" viewBox="0 0 64 46">
+      <path d="M2,42 C12,41 20,37 26,30 C31,23 29,14 22,14 C16,14 14,21 19,24 C23,26 27,23 27,18 M26,30 C34,34 44,34 51,29 C56,25 55,17 49,17 C44,17 43,23 48,25"
+        fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+    </symbol>
+    <!-- caravan pieces: stylized camel & yurt -->
+    <symbol id="camel" viewBox="0 0 80 60">
+      <path d="M12,40 C9,38 9,32 12,29 C13,27 15,26 16,25 C17,16 24,15 27,19 C29,21 30,22 30,22 C31,14 38,13 41,17 C43,19 45,22 46,24 L52,26 C55,27 54,31 54,33 L54,36 C54,40 50,41 48,41 L16,41 C13,41 12,40 12,40 Z" fill="currentColor"></path>
+      <path d="M50,28 C56,26 57,20 58,14 L58.5,11 C59,8 61,7 64,7 L69,7 C71.5,7 71.5,12 69,12 L64.5,12 C63.5,12 63,13 62.8,15 L62,20 C60,30 56,33 52,34 Z" fill="currentColor"></path>
+      <path d="M64,7 L63,3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      <path d="M11,31 C8,33 7.5,37 9,41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M19,41 L19,56 M26,41 L26,56 M43,41 L43,56 M50,41 L50,56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="yurt" viewBox="0 0 80 52">
+      <path d="M8,48 L8,40 C8,20 24,8 40,8 C56,8 72,20 72,40 L72,48 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path>
+      <path d="M8,36 L72,36" stroke="currentColor" stroke-width="1.6"></path>
+      <path d="M34,48 L34,30 C34,26 37,24 40,24 C43,24 46,26 46,30 L46,48" fill="none" stroke="currentColor" stroke-width="2"></path>
+      <circle cx="40" cy="8" r="3" fill="currentColor"></circle>
+    </symbol>
+    <!-- kitchen frieze icons -->
+    <symbol id="ic-teapot" viewBox="0 0 64 64">
+      <path d="M20,42 C20,32 26,28 32,28 C38,28 44,32 44,42 C44,50 39,54 32,54 C25,54 20,50 20,42 Z M26,28 C26,24 29,22 32,22 C35,22 38,24 38,28 M20,38 C14,37 10,32 9,26 L13,24 C15,30 18,33 21,34 M44,36 C50,35 53,39 51,44 C49,48 46,49 43,48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+      <circle cx="32" cy="18" r="2.4" fill="currentColor"></circle>
+    </symbol>
+    <symbol id="ic-piala" viewBox="0 0 64 64">
+      <path d="M14,26 C14,40 22,48 32,48 C42,48 50,40 50,26 Z M28,48 L28,53 L36,53 L36,48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M26,18 C24,14 28,12 26,8 M38,18 C36,14 40,12 38,8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="ic-non" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="2.4"></circle>
+      <circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="0.1 5" stroke-linecap="round"></circle>
+      <path d="M32,15 L32,20 M32,44 L32,49 M15,32 L20,32 M44,32 L49,32" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="ic-skewer" viewBox="0 0 64 64">
+      <path d="M6,32 L58,32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+      <path d="M18,32 L24,25 L30,32 L24,39 Z M30,32 L36,25 L42,32 L36,39 Z" fill="currentColor"></path>
+      <path d="M50,32 L56,26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="ic-kazan" viewBox="0 0 64 64">
+      <path d="M12,26 L52,26 C52,40 44,48 32,48 C20,48 12,40 12,26 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path>
+      <path d="M12,28 C8,26 7,22 10,20 M52,28 C56,26 57,22 54,20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M26,54 C28,51 31,53 32,56 M34,56 C35,52 38,52 40,55" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+    </symbol>
   </defs>
 </svg>
 
-<!-- Preloader: suzani/chekich medallion draws in, then arch curtain lifts -->
+<!-- Preloader: choynak (teapot) draws itself, steam rises, LAZZAT appears -->
 <div class="loader" id="loader" aria-hidden="true">
-  <svg class="loader-medallion" viewBox="0 0 120 120" fill="none">
-    <circle class="med-outer" cx="60" cy="60" r="52" stroke="var(--turquoise)" stroke-width="1.5" stroke-dasharray="6 5"></circle>
-    <circle class="med-ring" cx="60" cy="60" r="40" stroke="var(--turquoise)" stroke-width="1"></circle>
-    <g class="med-dots" fill="var(--ember)">
-      <circle cx="60" cy="28" r="3.2"></circle>
-      <circle cx="82.6" cy="37.4" r="3.2"></circle>
-      <circle cx="92" cy="60" r="3.2"></circle>
-      <circle cx="82.6" cy="82.6" r="3.2"></circle>
-      <circle cx="60" cy="92" r="3.2"></circle>
-      <circle cx="37.4" cy="82.6" r="3.2"></circle>
-      <circle cx="28" cy="60" r="3.2"></circle>
-      <circle cx="37.4" cy="37.4" r="3.2"></circle>
-    </g>
-    <use class="med-star" href="#star8" x="38" y="38" width="44" height="44" fill="var(--turquoise)"></use>
+  <svg class="loader-teapot" viewBox="0 0 160 150" fill="none" stroke-linecap="round">
+    <path class="tp-draw" d="M45,80 C45,60 60,52 80,52 C100,52 115,60 115,80 C115,104 102,120 80,120 C58,120 45,104 45,80 Z"></path>
+    <path class="tp-draw" d="M62,52 C62,44 71,39 80,39 C89,39 98,44 98,52"></path>
+    <circle class="tp-draw" cx="80" cy="34" r="4.5"></circle>
+    <path class="tp-draw" d="M46,70 C33,68 24,58 22,46 L29,43 C32,54 40,61 48,63"></path>
+    <path class="tp-draw" d="M115,72 C132,70 139,82 133,94 C129,102 122,106 114,104"></path>
+    <path class="tp-steam" d="M71,26 C67,19 75,14 71,7"></path>
+    <path class="tp-steam" d="M89,26 C93,19 85,14 89,7"></path>
   </svg>
   <div class="loader-word">
     <span>L</span><span>A</span><span>Z</span><span>Z</span><span>A</span><span>T</span>
@@ -80,14 +124,8 @@
 
 <main id="top">
 
-  <!-- Hero: fullscreen video of their real plov, brought to life -->
+  <!-- Hero: copy on warm paper, their real plov alive inside a Timurid arch -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <video id="heroVideo" class="hero-video" poster="assets/plov.jpg" muted loop playsinline autoplay preload="auto">
-        <source src="assets/video/hero-plov.mp4" type="video/mp4">
-      </video>
-      <div class="hero-scrim"></div>
-    </div>
     <div class="hero-copy">
       <p class="hero-eyebrow">O'zbek oshxonasi · Halal</p>
       <h1 class="hero-title">
@@ -99,15 +137,26 @@
         <a class="btn btn-primary magnetic" href="https://www.toasttab.com/local/order/lazzat-uz-llc-670-wise-rd" target="_blank" rel="noopener">Order online</a>
         <a class="btn btn-ghost" href="#menu">See the menu</a>
       </div>
+      <div class="hero-chip">
+        <strong>4.6 <svg class="chip-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg></strong>
+        <span>440+ ratings on Uber Eats</span>
+      </div>
     </div>
-    <div class="hero-chip">
-      <strong>4.6 <svg class="chip-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg></strong>
-      <span>440+ ratings on Uber Eats</span>
+    <div class="hero-media">
+      <div class="hero-blob" aria-hidden="true"></div>
+      <svg class="hero-sprig" viewBox="0 0 64 44" aria-hidden="true"><use href="#sprig"></use></svg>
+      <div class="arch-hero" data-parallax>
+        <video id="heroVideo" class="arch-video" poster="assets/plov.jpg" muted loop playsinline autoplay preload="auto">
+          <source src="assets/video/hero-plov.mp4" type="video/mp4">
+        </video>
+      </div>
+      <svg class="arch-outline" viewBox="0 0 300 440" fill="none" aria-hidden="true">
+        <path d="M8,432 L8,167 C8,74 81,27 150,10 C219,27 292,74 292,167 L292,432" stroke="var(--cobalt)" stroke-width="1.6" stroke-dasharray="1 9" stroke-linecap="round"></path>
+      </svg>
+      <svg class="hero-star hero-star-1" viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg>
+      <svg class="hero-star hero-star-2" viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg>
     </div>
   </section>
-
-  <!-- Girih pattern band -->
-  <div class="pattern-band" aria-hidden="true"></div>
 
   <!-- Marquee: bilingual dish names -->
   <div class="marquee" aria-hidden="true">
@@ -127,7 +176,7 @@
     </div>
   </div>
 
-  <!-- Signature dishes -->
+  <!-- Signature dishes: plates on the lagan -->
   <section class="dishes" id="dishes">
     <div class="section-head">
       <p class="section-eyebrow">Milliy taomlar</p>
@@ -147,8 +196,14 @@
           <span class="price">$28</span>
         </div>
       </article>
-      <article class="dish">
-        <div class="dish-img" data-parallax><img src="assets/samsa.jpg" alt="Fresh samsa from the tandoor" loading="lazy"></div>
+      <article class="dish dish-plate">
+        <div class="plate">
+          <img src="assets/samsa.jpg" alt="Fresh samsa from the tandoor" loading="lazy">
+          <svg class="plate-ring" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="48.5" stroke="var(--cobalt)" stroke-width="1.4" stroke-dasharray="0.1 7" stroke-linecap="round"></circle>
+            <circle cx="50" cy="50" r="44.5" stroke="var(--turquoise)" stroke-width="0.8" opacity="0.55"></circle>
+          </svg>
+        </div>
         <div class="dish-meta">
           <p class="dish-uz">tandir somsa</p>
           <h3>Tandoor Samsa</h3>
@@ -156,8 +211,14 @@
           <span class="price">$4</span>
         </div>
       </article>
-      <article class="dish">
-        <div class="dish-img" data-parallax><img src="assets/kebab-skewers.jpg" alt="Kebab skewers over rice" loading="lazy"></div>
+      <article class="dish dish-plate">
+        <div class="plate">
+          <img src="assets/kebab-skewers.jpg" alt="Kebab skewers over rice" loading="lazy">
+          <svg class="plate-ring" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="48.5" stroke="var(--cobalt)" stroke-width="1.4" stroke-dasharray="0.1 7" stroke-linecap="round"></circle>
+            <circle cx="50" cy="50" r="44.5" stroke="var(--turquoise)" stroke-width="0.8" opacity="0.55"></circle>
+          </svg>
+        </div>
         <div class="dish-meta">
           <p class="dish-uz">aralash kabob</p>
           <h3>Mix Kebab Plate</h3>
@@ -177,20 +238,31 @@
     </div>
   </section>
 
-  <!-- Tandoor story: video inside a Timurid arch -->
+  <!-- Tandoor story: cobalt ceramic block -->
   <section class="tandoor" id="tandoor">
-    <div class="tandoor-copy">
-      <h2 class="reveal-lines">The tandoor is lit before the doors open</h2>
-      <p>Every morning our baker slaps fresh non dough onto the clay wall of the tandoor. By the time the first guest sits down, the bread basket is still warm. It comes with hot green tea, choyxona style: that is how every Uzbek meal begins.</p>
-      <a class="btn btn-ghost" href="#visit">Come for breakfast</a>
-    </div>
-    <div class="tandoor-media">
-      <div class="arch-frame" data-parallax>
-        <video class="arch-video" data-inview-video poster="assets/breakfast-tea.jpg" muted loop playsinline preload="none">
-          <source src="assets/video/tandoor-tea.mp4" type="video/mp4">
-        </video>
+    <svg class="corner-sprig corner-sprig-tl" viewBox="0 0 64 44" aria-hidden="true"><use href="#sprig"></use></svg>
+    <svg class="corner-sprig corner-sprig-br" viewBox="0 0 64 44" aria-hidden="true"><use href="#sprig"></use></svg>
+    <div class="tandoor-inner">
+      <div class="tandoor-copy">
+        <svg class="tandoor-anor" viewBox="0 0 40 40" aria-hidden="true"><use href="#anor"></use></svg>
+        <h2 class="reveal-lines">The tandoor is lit before the doors open</h2>
+        <p>Every morning our baker slaps fresh non dough onto the clay wall of the tandoor. By the time the first guest sits down, the bread basket is still warm. It comes with hot green tea, choyxona style: that is how every Uzbek meal begins.</p>
+        <a class="btn btn-paper" href="#visit">Come for breakfast</a>
       </div>
-      <div class="tandoor-img" data-parallax><img src="assets/blinchiki.jpg" alt="Blinchiki crepes with sour cream and cheese" loading="lazy"></div>
+      <div class="tandoor-media">
+        <div class="arch-frame" data-parallax>
+          <video class="arch-video" data-inview-video poster="assets/breakfast-tea.jpg" muted loop playsinline preload="none">
+            <source src="assets/video/tandoor-tea.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="plate plate-sm" data-parallax>
+          <img src="assets/blinchiki.jpg" alt="Blinchiki crepes with sour cream and cheese" loading="lazy">
+          <svg class="plate-ring" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="48.5" stroke="var(--paper)" stroke-width="1.4" stroke-dasharray="0.1 7" stroke-linecap="round"></circle>
+            <circle cx="50" cy="50" r="44.5" stroke="var(--paper)" stroke-width="0.8" opacity="0.45"></circle>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -200,6 +272,13 @@
       <p class="section-eyebrow">Menyu</p>
       <h2 class="reveal-lines">The menu, briefly</h2>
       <p class="section-sub">A few favorites. The full menu is longer, come hungry.</p>
+      <div class="frieze" aria-hidden="true">
+        <svg class="frieze-icon" viewBox="0 0 64 64"><use href="#ic-teapot"></use></svg>
+        <svg class="frieze-icon" viewBox="0 0 64 64"><use href="#ic-piala"></use></svg>
+        <svg class="frieze-icon" viewBox="0 0 64 64"><use href="#ic-non"></use></svg>
+        <svg class="frieze-icon" viewBox="0 0 64 64"><use href="#ic-skewer"></use></svg>
+        <svg class="frieze-icon" viewBox="0 0 64 64"><use href="#ic-kazan"></use></svg>
+      </div>
     </div>
     <div class="menu-grid">
       <div class="menu-group">
@@ -247,6 +326,9 @@
 
   <!-- Juma plov band -->
   <section class="friday">
+    <svg class="friday-sprig friday-sprig-l" viewBox="0 0 64 44" aria-hidden="true"><use href="#sprig"></use></svg>
+    <svg class="friday-sprig friday-sprig-r" viewBox="0 0 64 44" aria-hidden="true"><use href="#sprig"></use></svg>
+    <svg class="friday-anor" viewBox="0 0 40 40" aria-hidden="true"><use href="#anor"></use></svg>
     <h2 class="friday-title reveal-lines">Juma plov</h2>
     <p>Friday is plov day. Lunch plov for $10, cooked in one big kazan. When the kazan is empty, it is empty. Come early.</p>
   </section>
@@ -304,20 +386,34 @@
     </div>
   </section>
 
+  <!-- Caravan: from Tashkent to Chicago -->
+  <div class="mountains" aria-hidden="true">
+    <svg viewBox="0 0 600 132" fill="none" preserveAspectRatio="xMidYMax meet">
+      <path class="mtn-line" d="M0,86 L62,44 L112,68 L172,22 L232,70 L292,38 L352,74 L422,30 L482,64 L542,46 L600,86" stroke="var(--cobalt)" stroke-width="2" stroke-linejoin="round"></path>
+      <use class="crv crv-yurt" href="#yurt" x="52" y="72" width="58" height="38" color="var(--cobalt)"></use>
+      <use class="crv" href="#camel" x="220" y="64" width="62" height="47" color="var(--cobalt)"></use>
+      <use class="crv" href="#camel" x="300" y="68" width="54" height="41" color="var(--cobalt)"></use>
+      <use class="crv" href="#camel" x="370" y="71" width="47" height="35" color="var(--cobalt)"></use>
+      <use class="crv" href="#star8" x="508" y="10" width="18" height="18" fill="var(--gold)"></use>
+      <path class="mtn-ground" d="M30,110 L570,110" stroke="var(--cobalt)" stroke-width="1.6" stroke-dasharray="1 8" stroke-linecap="round"></path>
+    </svg>
+    <p class="mountains-note">Toshkentdan Chikagogacha · from Tashkent to Chicago</p>
+  </div>
+
 </main>
 
-<div class="pattern-band" aria-hidden="true"></div>
-
 <footer class="footer">
-  <div class="footer-brand">LAZZAT<svg class="brand-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg></div>
-  <div class="footer-links">
-    <a href="https://www.instagram.com/lazzat_chicago/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.facebook.com/p/Lazzat-Chicago-100095692022307/" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://www.toasttab.com/local/order/lazzat-uz-llc-670-wise-rd" target="_blank" rel="noopener">Toast pickup</a>
-    <a href="https://www.doordash.com/store/lazzat-hanover-park-25572990/" target="_blank" rel="noopener">DoorDash</a>
-    <a href="https://www.grubhub.com/restaurant/lazzat-670-wise-rd-hanover-park/6694832" target="_blank" rel="noopener">Grubhub</a>
+  <div class="footer-inner">
+    <div class="footer-brand">LAZZAT<svg class="brand-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star8"></use></svg></div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/lazzat_chicago/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/p/Lazzat-Chicago-100095692022307/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.toasttab.com/local/order/lazzat-uz-llc-670-wise-rd" target="_blank" rel="noopener">Toast pickup</a>
+      <a href="https://www.doordash.com/store/lazzat-hanover-park-25572990/" target="_blank" rel="noopener">DoorDash</a>
+      <a href="https://www.grubhub.com/restaurant/lazzat-670-wise-rd-hanover-park/6694832" target="_blank" rel="noopener">Grubhub</a>
+    </div>
+    <p class="footer-note">© 2026 Lazzat. 670 Wise Rd, Hanover Park, IL 60133</p>
   </div>
-  <p class="footer-note">© 2026 Lazzat. 670 Wise Rd, Hanover Park, IL 60133</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>

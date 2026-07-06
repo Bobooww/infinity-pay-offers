@@ -1,6 +1,6 @@
 /* LAZZAT - animations. GSAP + ScrollTrigger + Lenis.
    All motion gated behind prefers-reduced-motion.
-   Intro plays once per session (sessionStorage), short fade afterwards. */
+   Intro (teapot draws itself) plays once per session; quick fade afterwards. */
 
 (function () {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -28,7 +28,7 @@
     })
   );
 
-  /* Section videos: play only while on screen (battery + CPU) */
+  /* Section videos: play only while on screen */
   function wireInviewVideos() {
     const vids = document.querySelectorAll("[data-inview-video]");
     if (!("IntersectionObserver" in window)) return;
@@ -49,7 +49,6 @@
   }
 
   if (reduceMotion || !hasGsap) {
-    /* Static fallback: no loader, no autoplaying videos, plain nav toggle */
     if (loader) loader.remove();
     if (heroVideo) heroVideo.remove();
     document.querySelectorAll(".reveal-lines, .dish, .review, .menu-group, .visit-row").forEach((el) => {
@@ -93,18 +92,20 @@
   });
 
   /* ---------- Intro ---------- */
-  const seenIntro = sessionStorage.getItem("lazzat-intro") === "1";
   const heroIn = gsap.timeline({ paused: true });
   heroIn
     .from(".hero-eyebrow", { opacity: 0, y: 18, duration: 0.6, ease: "power3.out" })
     .from(".hero-title .line > span", { yPercent: 115, duration: 0.95, stagger: 0.14, ease: "power4.out" }, "<0.05")
     .from(".hero-sub", { opacity: 0, y: 22, duration: 0.7, ease: "power3.out" }, "-=0.55")
     .from(".hero-cta", { opacity: 0, y: 22, duration: 0.7, ease: "power3.out" }, "-=0.5")
-    .from(".hero-chip", { opacity: 0, y: 26, duration: 0.6, ease: "power3.out" }, "-=0.45")
-    .from(".hero-video", { scale: 1.14, duration: 2.2, ease: "power2.out" }, 0);
+    .from(".hero-chip", { opacity: 0, y: 22, duration: 0.6, ease: "power3.out" }, "-=0.45")
+    .from(".hero-media", { opacity: 0, y: 34, scale: 0.965, transformOrigin: "50% 100%", duration: 1.1, ease: "power3.out" }, 0.15)
+    .from(".arch-hero video", { scale: 1.14, duration: 2.2, ease: "power2.out" }, 0.15)
+    .from(".hero-star", { scale: 0, rotate: -90, stagger: 0.12, duration: 0.7, ease: "back.out(2)" }, "-=1.4");
+
+  const seenIntro = sessionStorage.getItem("lazzat-intro") === "1";
 
   if (seenIntro) {
-    /* Repeat visit in same session: quick fade, no ceremony */
     gsap.to(loader, {
       opacity: 0,
       duration: 0.45,
@@ -116,41 +117,60 @@
     });
   } else {
     sessionStorage.setItem("lazzat-intro", "1");
-    const medOuterLen = 2 * Math.PI * 52;
-    gsap.set(".med-outer", { strokeDasharray: medOuterLen, strokeDashoffset: medOuterLen, rotate: -40 });
-    gsap.set(".med-ring", { scale: 0.6, opacity: 0, transformOrigin: "60px 60px" });
-    gsap.set(".med-dots circle", { scale: 0, transformOrigin: "60px 60px" });
-    gsap.set(".med-star", { scale: 0, rotate: -60 });
+
+    /* Teapot line-drawing: each stroke draws in sequence */
+    const strokes = gsap.utils.toArray(".tp-draw");
+    strokes.forEach((p) => {
+      const len = p.getTotalLength();
+      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+    });
+    gsap.set(".tp-steam", { opacity: 0, y: 6 });
+
+    const steamLoop = gsap.to(".tp-steam", {
+      y: -3,
+      duration: 1.1,
+      yoyo: true,
+      repeat: -1,
+      ease: "sine.inOut",
+      paused: true,
+    });
 
     const intro = gsap.timeline();
     intro
-      /* 1. medallion draws itself: chekich circle, dots, girih star */
-      .to(".med-outer", { strokeDashoffset: 0, rotate: 0, duration: 0.9, ease: "power2.inOut" })
-      .to(".med-ring", { scale: 1, opacity: 0.5, duration: 0.6, ease: "power3.out" }, "-=0.55")
-      .to(".med-dots circle", { scale: 1, duration: 0.45, stagger: 0.045, ease: "back.out(2.5)" }, "-=0.4")
-      .to(".med-star", { scale: 1, rotate: 0, duration: 0.7, ease: "back.out(1.8)" }, "-=0.35")
-      /* 2. wordmark rises */
-      .to(".loader-word span", { y: 0, duration: 0.65, stagger: 0.05, ease: "power3.out" }, "-=0.45")
+      .to(strokes, {
+        strokeDashoffset: 0,
+        duration: 0.55,
+        stagger: 0.16,
+        ease: "power2.inOut",
+      })
+      .to(".tp-steam", { opacity: 1, duration: 0.4, onComplete: () => steamLoop.play() }, "-=0.2")
+      .to(".loader-word span", { y: 0, duration: 0.65, stagger: 0.05, ease: "power3.out" }, "-=0.35")
       .to(".loader-sub", { opacity: 1, duration: 0.4 }, "-=0.3")
-      /* 3. arch curtain lifts */
       .to(loader, {
         yPercent: -100,
         borderBottomLeftRadius: "50% 140px",
         borderBottomRightRadius: "50% 140px",
         duration: 0.9,
         ease: "power4.inOut",
-        delay: 0.5,
-        onComplete: () => loader.remove(),
+        delay: 0.55,
+        onComplete: () => {
+          steamLoop.kill();
+          loader.remove();
+        },
       })
       .add(() => heroIn.play(), "-=0.45");
   }
 
-  /* Hero video slow parallax on scroll (video is absolutely positioned, safe on mobile) */
-  gsap.to(".hero-bg", {
-    yPercent: 18,
-    ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+  /* Hero arch parallax on scroll (desktop only: columns stack on mobile) */
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 768px)", () => {
+    gsap.to(".hero-media", {
+      y: -46,
+      ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+    });
   });
+
   /* Pause hero video whenever it is fully out of the viewport */
   ScrollTrigger.create({
     trigger: ".hero",
@@ -194,7 +214,19 @@
     });
   });
 
-  /* Arch video: scale-settle reveal when it enters */
+  /* Plate rings spin gently into place as dishes reveal */
+  gsap.utils.toArray(".plate-ring").forEach((ring) => {
+    gsap.from(ring, {
+      rotate: -50,
+      opacity: 0,
+      transformOrigin: "50% 50%",
+      duration: 1.4,
+      ease: "power3.out",
+      scrollTrigger: { trigger: ring.closest(".plate"), start: "top 85%" },
+    });
+  });
+
+  /* Arch video: scale-settle reveal */
   gsap.from(".arch-frame", {
     opacity: 0,
     scale: 0.94,
@@ -204,8 +236,9 @@
     scrollTrigger: { trigger: ".tandoor", start: "top 74%" },
   });
 
-  /* Inner-image parallax on photos/videos inside masked frames */
+  /* Inner-image parallax inside framed media */
   gsap.utils.toArray("[data-parallax] img, [data-parallax] video").forEach((el) => {
+    if (el.closest(".plate")) return; /* circles clip differently, skip */
     gsap.fromTo(
       el,
       { yPercent: -8 },
@@ -222,6 +255,51 @@
     scale: 0.92,
     ease: "none",
     scrollTrigger: { trigger: ".friday", start: "top bottom", end: "center center", scrub: true },
+  });
+
+  /* Caravan scene: ridge draws, yurt and camels walk in, star pops */
+  const mtn = document.querySelector(".mtn-line");
+  if (mtn) {
+    const len = mtn.getTotalLength();
+    gsap.set(mtn, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.to(mtn, {
+      strokeDashoffset: 0,
+      duration: 1.8,
+      ease: "power2.out",
+      scrollTrigger: { trigger: ".mountains", start: "top 88%" },
+    });
+    gsap.from(".crv", {
+      opacity: 0,
+      x: -26,
+      stagger: 0.16,
+      duration: 0.9,
+      ease: "power3.out",
+      scrollTrigger: { trigger: ".mountains", start: "top 82%" },
+    });
+    gsap.from(".mtn-ground", {
+      opacity: 0,
+      duration: 1.2,
+      scrollTrigger: { trigger: ".mountains", start: "top 82%" },
+    });
+    gsap.from(".mountains-note", {
+      opacity: 0,
+      y: 12,
+      duration: 0.8,
+      ease: "power3.out",
+      scrollTrigger: { trigger: ".mountains", start: "top 78%" },
+    });
+  }
+
+  /* Kitchen frieze: icons stamp in one by one */
+  gsap.from(".frieze-icon", {
+    opacity: 0,
+    y: 14,
+    scale: 0.7,
+    transformOrigin: "50% 100%",
+    stagger: 0.09,
+    duration: 0.6,
+    ease: "back.out(1.8)",
+    scrollTrigger: { trigger: ".frieze", start: "top 88%" },
   });
 
   /* Magnetic buttons (desktop pointers only) */
