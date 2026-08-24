@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Infinity Pay × Clover — Restaurant POS Proposal</title>
+<style>
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-400.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-500.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-600.woff2') format('woff2'); font-weight:600; }
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-700.woff2') format('woff2'); font-weight:700; }
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-800.woff2') format('woff2'); font-weight:800; }
+
+  :root{
+    --bg:#0f0f0f; --surface:#161614; --surface-2:#1c1c1a; --surface-3:#232320;
+    --border:#2b2b28; --border-2:#3a3a36;
+    --cream:#EFE9DC; --cream-dim:#D9D3C5;
+    --muted:#9A958A; --dim:#6d675d;
+    --gold:#D4B475; --gold-soft:rgba(212,180,117,.14);
+    --green:#7FB77E; --green-soft:rgba(127,183,126,.12);
+    --red:#C66A5A; --red-soft:rgba(198,106,90,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html,body{background:#000;}
+  body{font-family:'Inter',-apple-system,sans-serif;color:var(--cream);}
+
+  @page{size:13.333in 7.5in;margin:0;}
+  .slide{
+    width:1280px;height:720px;position:relative;overflow:hidden;
+    background:var(--bg);page-break-after:always;break-after:page;
+    padding:60px 72px 64px;
+  }
+  .slide:last-child{page-break-after:auto;}
+
+  /* ── shared chrome ─────────────────────────────── */
+  .glow-tr{position:absolute;top:-220px;right:-180px;width:760px;height:620px;
+    background:radial-gradient(ellipse at center,rgba(212,180,117,.10),transparent 65%);pointer-events:none;}
+  .glow-bl{position:absolute;bottom:-260px;left:-200px;width:760px;height:620px;
+    background:radial-gradient(ellipse at center,rgba(239,233,220,.05),transparent 65%);pointer-events:none;}
+  .footer{
+    position:absolute;left:72px;right:72px;bottom:26px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10.5px;letter-spacing:.16em;color:var(--dim);font-weight:600;text-transform:uppercase;
+  }
+  .footer .pg{color:var(--gold);}
+  .eyebrow{
+    font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);display:inline-block;}
+  h1{font-size:54px;font-weight:800;letter-spacing:-0.03em;line-height:1.06;}
+  h2{font-size:40px;font-weight:800;letter-spacing:-0.025em;line-height:1.08;margin-bottom:10px;}
+  .sub{font-size:16.5px;line-height:1.55;color:var(--muted);font-weight:400;}
+  .gold{color:var(--gold);} .green{color:var(--green);} .red{color:var(--red);}
+
+  .brandline{display:flex;align-items:center;gap:12px;}
+  .brandline svg{width:46px;height:23px;}
+  .brandline .word{font-size:13px;font-weight:800;letter-spacing:.24em;color:var(--cream);}
+  .brandline .x{color:var(--dim);font-weight:500;letter-spacing:.1em;font-size:11px;}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-2);
+    border-radius:100px;padding:9px 16px;font-size:13px;font-weight:600;color:var(--cream-dim);
+    background:var(--surface);
+  }
+  .chip b{color:var(--gold);font-weight:700;}
+  .check{color:var(--green);font-weight:800;}
+
+  /* ── slide 1 cover ─────────────────────────────── */
+  .cover{padding:54px 72px 60px;}
+  .cover-top{display:flex;justify-content:space-between;align-items:center;}
+  .cover-tag{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:600;text-transform:uppercase;}
+  .cover-main{margin-top:84px;max-width:660px;position:relative;z-index:2;}
+  .cover h1{font-size:58px;}
+  .cover .sub{margin-top:20px;max-width:560px;font-size:17px;}
+  .cover-chips{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap;}
+  .cover-devices{position:absolute;right:-40px;bottom:84px;width:660px;z-index:1;
+    filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));}
+  .cover-contact{
+    position:absolute;left:72px;right:72px;bottom:0;height:64px;border-top:1px solid var(--border);
+    display:flex;align-items:center;gap:28px;font-size:13.5px;color:var(--muted);font-weight:500;
+  }
+  .cover-contact b{color:var(--cream);font-weight:700;}
+  .cover-contact .dot{width:4px;height:4px;border-radius:50%;background:var(--gold);}
+
+  /* ── slide 2 who we are ────────────────────────── */
+  .who-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;margin-top:30px;align-items:start;}
+  .who-grid p{font-size:16px;line-height:1.62;color:var(--cream-dim);margin-bottom:16px;}
+  .who-grid p b{color:var(--cream);}
+  .mission{border-left:2px solid var(--gold);padding:4px 0 4px 18px;color:var(--gold);
+    font-size:16.5px;font-weight:600;line-height:1.5;margin-top:22px;}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{padding:24px 22px;}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-0.02em;color:var(--gold);}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4;font-weight:500;}
+
+  /* ── slide 3 features ──────────────────────────── */
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px;}
+  .feat{padding:30px 24px;min-height:280px;}
+  .feat .ic{width:46px;height:46px;border-radius:11px;background:var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .feat .ic svg{width:23px;height:23px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .feat h3{font-size:17px;font-weight:700;letter-spacing:-0.01em;margin-bottom:9px;}
+  .feat p{font-size:13.5px;line-height:1.55;color:var(--muted);}
+  .feat-chips{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap;}
+
+  /* ── devices slide ─────────────────────────────── */
+  .dev-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:46px;margin-top:30px;align-items:center;}
+  .dev-rows{display:flex;flex-direction:column;gap:12px;}
+  .dev-row{display:flex;gap:16px;align-items:flex-start;padding:17px 20px;}
+  .dev-row .tag{min-width:46px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;
+    color:var(--gold);border:1px solid rgba(212,180,117,.5);border-radius:7px;padding:5px 7px;margin-top:2px;text-transform:uppercase;}
+  .dev-row .tt{font-size:15.5px;font-weight:700;color:var(--cream);}
+  .dev-row .dd{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;}
+  .dev-img{width:100%;filter:drop-shadow(0 26px 52px rgba(0,0,0,.55));}
+
+  /* ── slide 4 done-for-you ──────────────────────── */
+  .dfy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;}
+  .dfy{padding:22px 22px 20px;}
+  .dfy .num{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.14em;margin-bottom:10px;}
+  .dfy h3{font-size:16.5px;font-weight:700;margin-bottom:7px;letter-spacing:-0.01em;}
+  .dfy p{font-size:13px;line-height:1.5;color:var(--muted);}
+  .timeline{display:flex;align-items:center;gap:0;margin-top:26px;}
+  .tl-step{flex:1;display:flex;align-items:center;gap:14px;}
+  .tl-badge{min-width:74px;text-align:center;border:1px solid var(--gold);color:var(--gold);white-space:nowrap;
+    border-radius:100px;font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:7px 12px;text-transform:uppercase;}
+  .tl-step .t{font-size:13px;color:var(--cream-dim);font-weight:600;line-height:1.35;}
+  .tl-arrow{color:var(--dim);font-size:18px;padding:0 16px;}
+
+  /* ── slide 5 support 24/7 ──────────────────────── */
+  .sup-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;margin-top:8px;align-items:center;}
+  .sup-big{font-size:128px;font-weight:800;letter-spacing:-0.04em;color:var(--gold);line-height:1;}
+  .sup-bigsub{font-size:19px;color:var(--cream);font-weight:700;margin-top:8px;letter-spacing:-0.01em;}
+  .sup-quote{margin-top:30px;border-left:2px solid var(--gold);padding-left:18px;
+    font-size:15.5px;line-height:1.55;color:var(--cream-dim);font-style:italic;}
+  .sup-quote .by{display:block;margin-top:8px;font-style:normal;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+  .sup-list{display:grid;grid-template-columns:1fr;gap:11px;}
+  .sup-item{display:flex;gap:14px;align-items:flex-start;padding:15px 18px;}
+  .sup-item .check{font-size:15px;margin-top:1px;}
+  .sup-item .tt{font-size:14.5px;font-weight:700;color:var(--cream);}
+  .sup-item .dd{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45;}
+
+  /* ── slide 6 why switch ────────────────────────── */
+  .switch-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;margin-top:30px;align-items:start;}
+  .switch-list{display:grid;grid-template-columns:1fr;gap:13px;}
+  .switch-list .row{display:flex;gap:13px;font-size:15.5px;color:var(--cream-dim);line-height:1.45;font-weight:500;}
+  .callout{background:var(--green-soft);border:1px solid rgba(127,183,126,.35);border-radius:14px;
+    padding:30px 28px;font-size:19px;font-weight:700;line-height:1.5;color:var(--cream);letter-spacing:-0.01em;}
+  .callout .green{display:block;margin-top:14px;font-size:14px;font-weight:600;}
+
+  /* ── slide 7 money compare ─────────────────────── */
+  .money-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px;}
+  .money-col{border-radius:16px;padding:30px 30px 26px;}
+  .money-col.bad{background:var(--red-soft);border:1px solid rgba(198,106,90,.32);}
+  .money-col.good{background:var(--green-soft);border:1px solid rgba(127,183,126,.35);}
+  .money-col h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:18px;}
+  .money-col.bad h3{color:var(--red);} .money-col.good h3{color:var(--green);}
+  .mrow{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;padding:9px 0;
+    border-bottom:1px dashed rgba(154,149,138,.22);color:var(--cream-dim);}
+  .mrow:last-of-type{border-bottom:none;}
+  .mrow .v{font-weight:700;color:var(--cream);white-space:nowrap;}
+  .mtotal{margin-top:14px;padding-top:14px;border-top:1px solid rgba(154,149,138,.3);
+    display:flex;justify-content:space-between;align-items:baseline;}
+  .mtotal .l{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .mtotal .v{font-size:30px;font-weight:800;letter-spacing:-0.02em;}
+  .money-col.bad .mtotal .v{color:var(--red);} .money-col.good .mtotal .v{color:var(--green);}
+  .money-note{margin-top:18px;font-size:12px;color:var(--dim);}
+
+  /* ── slide 8 pricing ───────────────────────────── */
+  .price-banner{background:var(--gold-soft);border:1px solid rgba(212,180,117,.4);border-radius:14px;
+    padding:18px 24px;font-size:16.5px;font-weight:700;color:var(--gold);margin-top:24px;
+    display:flex;align-items:center;gap:14px;}
+  .price-banner .big{font-size:21px;}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px;}
+  .price-card{padding:22px 22px 20px;}
+  .price-card h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:14px;}
+  .prow{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;color:var(--cream-dim);}
+  .prow .v{font-weight:700;color:var(--cream);}
+  .prow .v.gold{color:var(--gold);}
+  .price-total{margin-top:18px;display:flex;align-items:center;justify-content:space-between;
+    background:var(--surface-2);border:1px solid var(--border-2);border-radius:14px;padding:18px 26px;}
+  .price-total .l{font-size:14px;color:var(--muted);font-weight:600;}
+  .price-total .v{font-size:34px;font-weight:800;color:var(--gold);letter-spacing:-0.02em;}
+  .price-total .v small{font-size:15px;color:var(--muted);font-weight:600;}
+
+  /* ── slide 9 zero percent ──────────────────────── */
+  .zero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;margin-top:26px;align-items:start;}
+  .zero-steps{display:flex;flex-direction:column;gap:12px;}
+  .zstep{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;}
+  .zstep .n{min-width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
+  .zstep .t{font-size:14.5px;color:var(--cream-dim);line-height:1.5;padding-top:4px;}
+  .zstep .t b{color:var(--cream);}
+  .save-card{background:var(--gold-soft);border:1px solid rgba(212,180,117,.4);border-radius:16px;padding:30px;}
+  .save-card .l{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800;}
+  .save-card .big{font-size:62px;font-weight:800;color:var(--gold);letter-spacing:-0.03em;margin:10px 0 4px;}
+  .save-card .d{font-size:14px;color:var(--cream-dim);line-height:1.55;}
+  .save-math{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(212,180,117,.35);font-size:13.5px;color:var(--muted);line-height:1.7;}
+  .save-math b{color:var(--cream);}
+
+  /* ── slide 10 phone mgmt ───────────────────────── */
+  .mgmt-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;margin-top:26px;align-items:center;}
+  .mgmt-list{display:flex;flex-direction:column;gap:12px;}
+  .mgmt-list .row{display:flex;gap:13px;font-size:15px;color:var(--cream-dim);line-height:1.5;font-weight:500;align-items:flex-start;}
+  .phone-frame{border-radius:18px;overflow:hidden;border:1px solid var(--border-2);line-height:0;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);}
+  .phone-frame img{width:100%;display:block;}
+  .phone-cap{margin-top:16px;display:flex;justify-content:center;}
+
+  /* ── slide 11 offline ──────────────────────────── */
+  .off-grid{display:grid;grid-template-columns:1fr .95fr;gap:44px;margin-top:26px;align-items:center;}
+  .kds-img{width:100%;filter:drop-shadow(0 24px 48px rgba(0,0,0,.5));}
+
+  /* ── slide 12 table ────────────────────────────── */
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:30px;font-size:14.5px;}
+  table.cmp th{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);
+    text-align:left;padding:12px 18px;border-bottom:1px solid var(--border-2);}
+  table.cmp th.c{text-align:center;}
+  table.cmp th.us{color:var(--gold);}
+  table.cmp td{padding:11.5px 18px;border-bottom:1px solid var(--border);color:var(--cream-dim);font-weight:500;}
+  table.cmp td.c{text-align:center;font-weight:800;}
+  table.cmp tr:last-child td{border-bottom:none;}
+  table.cmp td.us{background:rgba(212,180,117,.05);}
+  table.cmp th.us-h{background:rgba(212,180,117,.05);border-radius:12px 12px 0 0;}
+
+  /* ── slide 13 cases ────────────────────────────── */
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;}
+  .case{padding:28px 28px 24px;}
+  .case .name{font-size:18px;font-weight:800;letter-spacing:-0.01em;}
+  .case .loc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+  .ba .b,.ba .a{border-radius:12px;padding:16px 16px 14px;}
+  .ba .b{background:var(--red-soft);border:1px solid rgba(198,106,90,.3);}
+  .ba .a{background:var(--green-soft);border:1px solid rgba(127,183,126,.32);}
+  .ba .tag{font-size:10.5px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;margin-bottom:8px;}
+  .ba .b .tag{color:var(--red);} .ba .a .tag{color:var(--green);}
+  .ba .amt{font-size:24px;font-weight:800;letter-spacing:-0.02em;}
+  .ba .per{font-size:12px;color:var(--muted);font-weight:600;}
+  .ba .note{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.45;}
+  .case .save{margin-top:18px;border-top:1px dashed var(--border-2);padding-top:14px;
+    font-size:15px;font-weight:700;color:var(--gold);}
+
+  /* ── slide 14 faq ──────────────────────────────── */
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
+  .faq{padding:24px 26px 22px;}
+  .faq .q{font-size:16.5px;font-weight:700;letter-spacing:-0.01em;margin-bottom:9px;}
+  .faq .a{font-size:14px;line-height:1.55;color:var(--muted);}
+  .faq .a b{color:var(--cream-dim);}
+
+  /* ── slide 15 cta ──────────────────────────────── */
+  .cta{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:40px;}
+  .cta h1{font-size:56px;max-width:760px;}
+  .cta .sub{margin-top:18px;font-size:17px;max-width:600px;}
+  .cta-card{margin-top:40px;display:flex;gap:0;align-items:stretch;}
+  .cta-cell{padding:22px 34px;border:1px solid var(--border-2);border-right:none;background:var(--surface);}
+  .cta-cell:first-child{border-radius:14px 0 0 14px;}
+  .cta-cell:last-child{border-right:1px solid var(--border-2);border-radius:0 14px 14px 0;}
+  .cta-cell .l{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:7px;}
+  .cta-cell .v{font-size:17px;font-weight:700;color:var(--cream);}
+  .cta-cell .v.gold{color:var(--gold);}
+  .disclaimer{position:absolute;left:72px;right:72px;bottom:54px;font-size:10px;color:var(--dim);line-height:1.5;}
+  .cta-devices{position:absolute;right:-30px;bottom:120px;width:520px;opacity:.92;
+    filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));}
+</style>
+</head>
+<body>
+
+<!-- ════════ SLIDE 1 · COVER ════════ -->
+<div class="slide cover">
+  <div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="cover-top">
+    <div class="brandline">
+      <svg viewBox="0 0 200 100"><defs>
+        <linearGradient id="lf1" x1="0" y1="0" x2="200" y2="100" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#F5F1E6"/><stop offset="0.45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B5AE9D"/></linearGradient>
+        <linearGradient id="df1" x1="0" y1="100" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#3F3A30"/><stop offset="0.55" stop-color="#7A7263"/><stop offset="1" stop-color="#C9C2B0"/></linearGradient>
+      </defs>
+      <path d="M 100 50 C 88 32, 70 22, 48 22 C 22 22, 6 36, 6 50 C 6 64, 22 78, 48 78 C 70 78, 88 68, 100 50 L 92 50 C 82 64, 66 70, 48 70 C 28 70, 16 60, 16 50 C 16 40, 28 30, 48 30 C 66 30, 82 36, 92 50 Z" fill="url(#df1)"/>
+      <path d="M 100 50 C 112 32, 130 22, 152 22 C 178 22, 194 36, 194 50 C 194 64, 178 78, 152 78 C 130 78, 112 68, 100 50 L 108 50 C 118 64, 134 70, 152 70 C 172 70, 184 60, 184 50 C 184 40, 172 30, 152 30 C 134 30, 118 36, 108 50 Z" fill="url(#lf1)"/>
+      <path d="M 92 50 L 100 42 L 108 50 L 100 58 Z" fill="url(#df1)"/></svg>
+      <span class="word">INFINITY&nbsp;PAY</span>
+      <span class="x">×&nbsp;&nbsp;CLOVER<sup>®</sup>&nbsp;POS</span>
+    </div>
+    <div class="cover-tag">POS Proposal · 2026</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="eyebrow">Restaurant POS &amp; Payments</div>
+    <h1>Everything your restaurant needs.<br><span class="gold">Set up for you. Supported 24/7.</span></h1>
+    <div class="sub">Clover POS — delivered, installed, menu loaded and staff trained by our own team. Then we stay on call, every day, around the clock.</div>
+    <div class="cover-chips">
+      <span class="chip"><b>$0</b>&nbsp;hardware in most cases</span>
+      <span class="chip"><b>0%</b>&nbsp;processing option</span>
+      <span class="chip">Switch in&nbsp;<b>1–2 days</b></span>
+    </div>
+  </div>
+
+  <img class="cover-devices" src="assets/clover-lineup.png" alt="Clover devices">
+
+  <div class="cover-contact">
+    <span><b>Shams Rozikov</b> · Infinity Pay Inc.</span><span class="dot"></span>
+    <span><b>347-883-3577</b> call / text</span><span class="dot"></span>
+    <span>shams@infinitypay.us</span>
+  </div>
+</div>
+
+<!-- ════════ SLIDE 2 · WHO WE ARE ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Who we are</div>
+  <h2>Payment people who actually show up.</h2>
+  <div class="who-grid">
+    <div>
+      <p><b>Infinity Pay Inc.</b> is an independent payments organization built for restaurants. We run on <b>Tekcard</b> — the same back-end infrastructure used by the largest processors in the U.S.</p>
+      <p>We specialize in one thing: putting <b>Clover POS</b> into restaurants and making sure it never becomes your problem. Your account is handled by the founder and a dedicated local team — <b>not a call center, not a ticket queue.</b></p>
+      <div class="mission">Our mission: help local restaurants keep more of their money, run smoother shifts, and never fight their own POS.</div>
+    </div>
+    <div class="stats">
+      <div class="card stat"><div class="n">840+</div><div class="l">restaurants nationwide run on our setups</div></div>
+      <div class="card stat"><div class="n">$2M+</div><div class="l">saved in processing costs per year</div></div>
+      <div class="card stat"><div class="n">24/7</div><div class="l">human support — call, text or Telegram</div></div>
+      <div class="card stat"><div class="n">1–2<span style="font-size:20px"> days</span></div><div class="l">from signing to fully live</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">02</span></div>
+</div>
+
+<!-- ════════ SLIDE 3 · WHAT CLOVER DOES ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">The system</div>
+  <h2>One Clover. Your whole floor covered.</h2>
+  <div class="feat-grid">
+    <div class="card feat">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg></div>
+      <h3>Take &amp; modify orders</h3>
+      <p>Tableside or at the counter. Modifiers, notes, courses, split checks — without paper tickets.</p>
+    </div>
+    <div class="card feat">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c1.5 3-2.5 4.5-1 7.5 1-1 2-1.2 2.6-2.6C16 10 18 12.5 18 15a6 6 0 0 1-12 0c0-4 3.5-5.5 6-12z"/></svg></div>
+      <h3>Fire to the kitchen</h3>
+      <p>Orders hit kitchen printers or display screens instantly — dine-in, takeout and delivery in one queue.</p>
+    </div>
+    <div class="card feat">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15.5h4"/></svg></div>
+      <h3>Accept every payment</h3>
+      <p>Tap, chip, swipe, Apple&nbsp;Pay, QR. Split payments, part cash + part card — no workarounds.</p>
+    </div>
+    <div class="card feat">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></div>
+      <h3>Map your tables</h3>
+      <p>Your real floor plan on screen — open tabs, course timing and server sections at a glance.</p>
+    </div>
+  </div>
+  <div class="feat-chips">
+    <span class="chip">Built-in online ordering &amp; QR menus</span>
+    <span class="chip">300+ apps in the Clover App Market</span>
+    <span class="chip">Loyalty &amp; gift cards</span>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">03</span></div>
+</div>
+
+<!-- ════════ SLIDE 4 · DEVICES ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Hardware</div>
+  <h2>A device for every counter — <span class="gold">mix &amp; match.</span></h2>
+  <div class="dev-grid">
+    <div class="dev-rows">
+      <div class="card dev-row"><span class="tag">Duo</span><div><div class="tt">Clover Station Duo — the full register</div><div class="dd">Two screens: yours and the customer's. Printer, cash drawer, the works — for the main counter.</div></div></div>
+      <div class="card dev-row"><span class="tag">Mini</span><div><div class="tt">Clover Mini — compact powerhouse</div><div class="dd">A complete POS in 8 inches. Perfect when counter space is tight.</div></div></div>
+      <div class="card dev-row"><span class="tag">Flex</span><div><div class="tt">Clover Flex — the handheld</div><div class="dd">Battery + LTE. Take orders and payments tableside, curbside, in line — anywhere.</div></div></div>
+      <div class="card dev-row"><span class="tag">Go</span><div><div class="tt">Clover Go — the pocket reader</div><div class="dd">Pairs with your phone. For deliveries, catering and mobile jobs.</div></div></div>
+    </div>
+    <div style="text-align:center;">
+      <img class="dev-img" src="assets/clover-lineup.png" alt="Clover device lineup">
+      <div style="margin-top:22px;"><span class="chip">Start with one device — <b>add more anytime.</b> We'll help you pick the right set.</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">04</span></div>
+</div>
+
+<!-- ════════ SLIDE 5 · DONE FOR YOU ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Support · part one</div>
+  <h2>We set up everything. <span class="gold">You just cook.</span></h2>
+  <div class="sub" style="max-width:760px">Most POS companies ship you a box. We show up. Every item below is done by our team, included, before your first shift on Clover.</div>
+  <div class="dfy-grid">
+    <div class="card dfy"><div class="num">01</div><h3>Delivery &amp; installation</h3><p>We bring the devices, mount, wire and configure them at your location — at no additional cost.</p></div>
+    <div class="card dfy"><div class="num">02</div><h3>Full menu build</h3><p>Send us photos or a PDF of your menu. Items, modifiers, sizes and taxes — loaded before day one.</p></div>
+    <div class="card dfy"><div class="num">03</div><h3>Employees &amp; permissions</h3><p>PINs, roles and access levels for every cashier, server and manager — set up and explained.</p></div>
+    <div class="card dfy"><div class="num">04</div><h3>Delivery integrations</h3><p>Grubhub, Uber&nbsp;Eats, DoorDash — connected into one screen. No more tablet farm at the counter.</p></div>
+    <div class="card dfy"><div class="num">05</div><h3>Printers &amp; network</h3><p>Kitchen printers, receipt printers, cash drawer, Wi-Fi — tested live under real orders before we leave.</p></div>
+    <div class="card dfy"><div class="num">06</div><h3>Staff training</h3><p>We train your team in person, in their language, until every shift is comfortable on the system.</p></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-step"><span class="tl-badge">Day 0</span><span class="t">You sign — we order &amp; program your devices</span></div>
+    <span class="tl-arrow">→</span>
+    <div class="tl-step"><span class="tl-badge">Day 1–2</span><span class="t">Install, menu loaded, team trained, fully live</span></div>
+    <span class="tl-arrow">→</span>
+    <div class="tl-step"><span class="tl-badge">Always</span><span class="t">You run the restaurant — we run the POS, 24/7</span></div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">05</span></div>
+</div>
+
+<!-- ════════ SLIDE 5 · 24/7 SUPPORT ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Support · part two</div>
+  <h2>Support that picks up the phone.</h2>
+  <div class="sup-grid">
+    <div>
+      <div class="sup-big">24/7</div>
+      <div class="sup-bigsub">Call · Text · Telegram — a real person, every time.</div>
+      <div class="sup-quote">"Your POS freezes at 9&nbsp;PM on a Friday? You call, we answer, and it's fixed before the next ticket. That's the whole point of working with us."
+        <span class="by">— Shams Rozikov, Founder · Infinity Pay</span>
+      </div>
+    </div>
+    <div class="sup-list">
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">Direct line to our own team</div><div class="dd">No 1-800 queue, no overseas scripts — the people who installed your system answer your call.</div></div></div>
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">Remote fixes in minutes</div><div class="dd">Most issues solved over the phone or remotely. Hardware problem? We come on-site or swap the device.</div></div></div>
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">Menu changes — done for you, forever</div><div class="dd">New items, price updates, seasonal specials: message us and it's live. No extra fees, ever.</div></div></div>
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">Disputes &amp; chargebacks handled</div><div class="dd">We help you respond to chargebacks and watch for suspicious transactions on your account.</div></div></div>
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">We speak your language</div><div class="dd">English · Russian · Spanish · Tajik — support and training in the language your staff actually speaks.</div></div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">06</span></div>
+</div>
+
+<!-- ════════ SLIDE 6 · WHY SWITCH ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Why switch</div>
+  <h2>Why restaurants leave Toast, Square, Aloha &amp; others for Clover.</h2>
+  <div class="switch-grid">
+    <div class="switch-list">
+      <div class="row"><span class="check">✓</span><span><b>No long-term contracts</b> or cancellation fees — stay because it works, not because you're locked in.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Lower — or 0% — processing</b> with our optional surcharge program.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Offline mode + built-in battery</b> — keep selling through internet and power outages.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Hardware for every counter</b> — Station Duo, Mini, Flex, Go.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>300+ apps</b> in the Clover App Market — accounting, scheduling, loyalty.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Personal local support 24/7</b> — not just a call center.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Online ordering &amp; QR menus built-in</b> — no extra monthly modules.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Onboarding in 1–2 days</b> — we migrate the menu and retrain the team.</span></div>
+    </div>
+    <div>
+      <div class="callout">
+        Toast is built only for restaurants.<br>Clover is built for your <em>entire</em> business.
+        <span class="green">Retail corner, catering, events, second concept — one system grows with you.</span>
+      </div>
+      <div class="card" style="margin-top:16px;padding:22px 24px;font-size:14px;line-height:1.55;color:var(--muted);">
+        <b style="color:var(--gold);">Not sure?</b> <span style="color:var(--cream-dim);">Send us one monthly statement from your current POS — we'll show you the exact savings, line by line. Free, no obligation.</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">07</span></div>
+</div>
+
+<!-- ════════ SLIDE 7 · MONEY COMPARE ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">The math</div>
+  <h2>What you're probably paying now — and what you'd pay with us.</h2>
+  <div class="money-grid">
+    <div class="money-col bad">
+      <h3>⚠ Typical month on Toast / Square / Aloha</h3>
+      <div class="mrow"><span>Credit card processing (2.94–4.21%)</span><span class="v">$800 – $2,900+</span></div>
+      <div class="mrow"><span>Software fees &amp; subscriptions</span><span class="v">$130 – $399</span></div>
+      <div class="mrow"><span>Add-ons: online orders, loyalty…</span><span class="v">$50 – $200+</span></div>
+      <div class="mrow"><span>Locked contract / termination fee</span><span class="v red">hidden costs</span></div>
+      <div class="mtotal"><span class="l">Total monthly</span><span class="v">$2,400 – $4,700+</span></div>
+    </div>
+    <div class="money-col good">
+      <h3>✓ Same month with Infinity Pay</h3>
+      <div class="mrow"><span>Clover hardware</span><span class="v green">$0 in most cases</span></div>
+      <div class="mrow"><span>Software plan + backup internet</span><span class="v">from $129</span></div>
+      <div class="mrow"><span>Processing with 0% option</span><span class="v green">$0 — passed to card users</span></div>
+      <div class="mrow"><span>Contract lock-in &amp; exit fees</span><span class="v green">none</span></div>
+      <div class="mtotal"><span class="l">Total monthly</span><span class="v">from $129</span></div>
+    </div>
+  </div>
+  <div class="money-note">Figures: typical ranges reported by restaurant owners on Toast, Square, Aloha, SpotOn and similar systems; your statement may differ. We'll do a free line-by-line analysis of your current statement and show the exact delta.</div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">08</span></div>
+</div>
+
+<!-- ════════ SLIDE 8 · PRICING ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Transparent pricing</div>
+  <h2>Devices &amp; software — no surprises.</h2>
+  <div class="price-banner"><span class="big">★</span><span>In most cases we provide the devices <u>free</u>. Financing available — and installation is always on us.</span></div>
+  <div class="price-grid">
+    <div class="card price-card">
+      <h4>Hardware (one-time)</h4>
+      <div class="prow"><span>Clover Flex — handheld</span><span class="v">$649</span></div>
+      <div class="prow"><span>Clover Mini — compact counter</span><span class="v">$799</span></div>
+      <div class="prow"><span>Station Duo — full register</span><span class="v">$1,799</span></div>
+      <div class="prow"><span>With Infinity Pay</span><span class="v gold">$0 in most cases</span></div>
+    </div>
+    <div class="card price-card">
+      <h4>Software (monthly)</h4>
+      <div class="prow"><span>Starter — payments &amp; POS basics</span><span class="v">$14.95</span></div>
+      <div class="prow"><span>Standard — orders &amp; reports</span><span class="v">$54.95</span></div>
+      <div class="prow"><span>Advanced — inventory &amp; staff</span><span class="v">$84.95</span></div>
+      <div class="prow"><span>Setup, menu build, training</span><span class="v gold">included</span></div>
+    </div>
+    <div class="card price-card">
+      <h4>Internet (optional)</h4>
+      <div class="prow"><span>Mobile data backup plan</span><span class="v">~$30</span></div>
+      <div class="prow"><span>Unlimited data (Verizon / T-Mobile)</span><span class="v">—</span></div>
+      <div class="prow"><span>Only if you don't have reliable Wi-Fi</span><span class="v">—</span></div>
+      <div class="prow"><span>Network setup by our team</span><span class="v gold">included</span></div>
+    </div>
+  </div>
+  <div class="price-total"><span class="l">Real example — full restaurant setup, total monthly cost:</span><span class="v">$129 <small>/ month</small></span></div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">09</span></div>
+</div>
+
+<!-- ════════ SLIDE 9 · 0% PROCESSING ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Optional program</div>
+  <h2>Keep 100% of your sales. <span class="gold">0% processing.</span></h2>
+  <div class="zero-grid">
+    <div class="zero-steps">
+      <div class="card zstep"><span class="n">1</span><span class="t"><b>The card fee (2–4%) is passed to the customer</b> as a small surcharge — clearly shown on the receipt, fully compliant.</span></div>
+      <div class="card zstep"><span class="n">2</span><span class="t"><b>Cash payers are never charged extra</b> — which quietly nudges more customers to pay cash.</span></div>
+      <div class="card zstep"><span class="n">3</span><span class="t"><b>You keep every dollar of your sales.</b> Prefer traditional low rates instead? We offer both — your choice.</span></div>
+      <div class="card zstep"><span class="n">+</span><span class="t"><b>Tekcard backend included:</b> every transaction — card and cash — in one dashboard for reports, deposits and reconciliation.</span></div>
+    </div>
+    <div class="save-card">
+      <div class="l">What that means for you</div>
+      <div class="big">$36,000</div>
+      <div class="d">back in your pocket every year — for a restaurant doing $100K/month in card sales.</div>
+      <div class="save-math">Monthly card volume: <b>$100,000</b><br>Typical 3% processing fee: <b>−$3,000 / mo</b><br>With 0% program: <b>$0 / mo → $36,000 / yr saved</b></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">10</span></div>
+</div>
+
+<!-- ════════ SLIDE 10 · PHONE MGMT ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">For owners</div>
+  <h2>Run the whole restaurant from your phone.</h2>
+  <div class="mgmt-grid">
+    <div class="mgmt-list">
+      <div class="row"><span class="check">✓</span><span><b>Live sales feed</b> — see every check, refund and discount in real time, from anywhere.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Honest time clock</b> — staff clock in with fingerprint or photo selfie. No more buddy-punching.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Tips tracked automatically</b> — by employee, shift or day.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Instant alerts</b> — get pinged on voids, refunds and big discounts the moment they happen.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Edit menu &amp; prices remotely</b> — from the beach, if you want.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>One-click payroll export</b> — hours and tips ready for your accountant.</span></div>
+    </div>
+    <div>
+      <div class="phone-frame"><img src="assets/p10-000.png" alt="Clover mobile dashboard"></div>
+      <div class="phone-cap"><span class="chip">Clover Dashboard app — <b>included free</b></span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">11</span></div>
+</div>
+
+<!-- ════════ SLIDE 11 · OFFLINE ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Reliability</div>
+  <h2>Never lose a sale — even without power or internet.</h2>
+  <div class="off-grid">
+    <div class="switch-list" style="margin-top:10px">
+      <div class="row"><span class="check">✓</span><span><b>Built-in battery</b> — keep taking orders and payments through a power cut.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Offline mode on every device</b> — card payments keep working with no internet.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Auto-sync</b> — everything reconciles the moment service is back.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Kitchen keeps firing</b> — tickets, table orders, even clock-ins continue.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Built for chaos</b> — food trucks, packed Friday nights, delivery rushes.</span></div>
+    </div>
+    <div style="text-align:center;">
+      <img src="assets/clover-flex.png" alt="Clover Flex handheld" style="width:360px;filter:drop-shadow(0 28px 56px rgba(0,0,0,.55));">
+      <div style="margin-top:18px;"><span class="chip">Clover Flex — <b>8-hour battery</b>, LTE-ready, fits in one hand</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">12</span></div>
+</div>
+
+<!-- ════════ SLIDE 12 · COMPARISON ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Side by side</div>
+  <h2>Clover with Infinity Pay vs. the rest.</h2>
+  <table class="cmp">
+    <tr><th>Feature</th><th class="c us us-h">Clover × Infinity Pay</th><th class="c">Typical POS contract</th></tr>
+    <tr><td>0% processing option</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Free hardware option</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>No long-term contract or exit fees</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Transparent pricing</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>24/7 personal support — installer answers, not a 1-800 line</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Offline mode + battery backup</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Split payments: part cash + part card</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Online ordering with no extra fees</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Menu changes done for you, free, forever</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+  </table>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">13</span></div>
+</div>
+
+<!-- ════════ SLIDE 13 · CASES ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Real switches, real numbers</div>
+  <h2>Restaurants that already made the move.</h2>
+  <div class="case-grid">
+    <div class="card case">
+      <div class="name">Ochag Bar &amp; Grill</div>
+      <div class="loc">Colorado · switched from Aloha</div>
+      <div class="ba">
+        <div class="b"><div class="tag">Before — Aloha</div><div class="amt">$5,650</div><div class="per">fees / month</div><div class="note">processing fees, no customer support</div></div>
+        <div class="a"><div class="tag">After — Clover</div><div class="amt">$1,220</div><div class="per">fees / month</div><div class="note">processing + software, 24/7 support</div></div>
+      </div>
+      <div class="save">Saving ≈ $4,430 / month — over $53K a year.</div>
+    </div>
+    <div class="card case">
+      <div class="name">Venice Restaurant</div>
+      <div class="loc">3 locations, Colorado · switched from Toast</div>
+      <div class="ba">
+        <div class="b"><div class="tag">Before — Toast</div><div class="amt">$14,200</div><div class="per">fees / month</div><div class="note">no support, limited cash management</div></div>
+        <div class="a"><div class="tag">After — Clover</div><div class="amt">$3,200</div><div class="per">fees / month</div><div class="note">free devices, 24/7 support, no limits</div></div>
+      </div>
+      <div class="save">Saving ≈ $11,000 / month — over $130K a year.</div>
+    </div>
+  </div>
+  <div style="margin-top:24px;display:flex;align-items:center;gap:14px;">
+    <span class="chip">You could be case #3 — <b>free statement analysis</b></span>
+    <span style="font-size:12px;color:var(--dim);">Numbers from merchants' real processing statements before and after the switch.</span>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">14</span></div>
+</div>
+
+<!-- ════════ SLIDE 14 · FAQ ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Questions owners ask</div>
+  <h2>FAQ</h2>
+  <div class="faq-grid">
+    <div class="card faq"><div class="q">I'm locked in a contract with Toast / Square / another POS. Now what?</div><div class="a">Tell us the terms — <b>we may help cover your buyout.</b> Most "locked" owners are out faster and cheaper than they expect.</div></div>
+    <div class="card faq"><div class="q">How fast can we switch?</div><div class="a"><b>Typically 1–2 business days.</b> We program devices before delivery, load your menu, install after hours if needed, and train the team on the spot.</div></div>
+    <div class="card faq"><div class="q">Can I keep my payment processor?</div><div class="a"><b>Yes.</b> We work with flexible options — and if you let us quote it, we'll usually beat your current effective rate.</div></div>
+    <div class="card faq"><div class="q">Do you train my team?</div><div class="a"><b>Yes — full onboarding included,</b> in person, in English, Russian or Spanish. And retraining for new hires later is free too.</div></div>
+    <div class="card faq"><div class="q">Something breaks Friday at 9 PM. Who do I call?</div><div class="a"><b>Us. The same people who installed it.</b> Call, text or Telegram, 24/7 — remote fix in minutes, or we come to you.</div></div>
+    <div class="card faq"><div class="q">What does the setup cost me?</div><div class="a"><b>Nothing.</b> Delivery, installation, menu build, integrations and training are included. In most cases the hardware is free as well.</div></div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">15</span></div>
+</div>
+
+<!-- ════════ SLIDE 15 · CTA ════════ -->
+<div class="slide cta">
+  <div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="brandline" style="position:absolute;top:54px;left:72px;">
+    <svg viewBox="0 0 200 100"><defs>
+      <linearGradient id="lf2" x1="0" y1="0" x2="200" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#F5F1E6"/><stop offset="0.45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B5AE9D"/></linearGradient>
+      <linearGradient id="df2" x1="0" y1="100" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#3F3A30"/><stop offset="0.55" stop-color="#7A7263"/><stop offset="1" stop-color="#C9C2B0"/></linearGradient>
+    </defs>
+    <path d="M 100 50 C 88 32, 70 22, 48 22 C 22 22, 6 36, 6 50 C 6 64, 22 78, 48 78 C 70 78, 88 68, 100 50 L 92 50 C 82 64, 66 70, 48 70 C 28 70, 16 60, 16 50 C 16 40, 28 30, 48 30 C 66 30, 82 36, 92 50 Z" fill="url(#df2)"/>
+    <path d="M 100 50 C 112 32, 130 22, 152 22 C 178 22, 194 36, 194 50 C 194 64, 178 78, 152 78 C 130 78, 112 68, 100 50 L 108 50 C 118 64, 134 70, 152 70 C 172 70, 184 60, 184 50 C 184 40, 172 30, 152 30 C 134 30, 118 36, 108 50 Z" fill="url(#lf2)"/>
+    <path d="M 92 50 L 100 42 L 108 50 L 100 58 Z" fill="url(#df2)"/></svg>
+    <span class="word">INFINITY&nbsp;PAY</span>
+  </div>
+  <div class="eyebrow" style="margin-top:30px">Next step</div>
+  <h1>Let's put it on your counter.<br><span class="gold">Free demo — 15 minutes.</span></h1>
+  <div class="sub">See your own menu running on Clover before you decide. We'll bring a device to your restaurant — or show you everything over a quick call.</div>
+  <div class="cta-card">
+    <div class="cta-cell"><div class="l">Call / Text</div><div class="v gold">347-883-3577</div></div>
+    <div class="cta-cell"><div class="l">Your agent</div><div class="v">Shams Rozikov</div></div>
+    <div class="cta-cell"><div class="l">Email</div><div class="v">shams@infinitypay.us</div></div>
+    <div class="cta-cell"><div class="l">Telegram</div><div class="v">@posshams</div></div>
+  </div>
+  <img class="cta-devices" src="assets/clover-station-duo.png" alt="Clover Station Duo">
+  <div class="disclaimer">Clover® name and devices: the Clover name, logo and device images used in this presentation are the property of Clover Network, Inc., a Fiserv company. They are included here for informational and promotional purposes only. Savings examples are illustrative; actual results depend on your volume and card mix.</div>
+</div>
+
+</body>
+</html>

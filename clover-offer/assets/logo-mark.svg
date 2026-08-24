@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="lightFace" x1="0" y1="0" x2="200" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5F1E6"/>
+      <stop offset="0.45" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#B5AE9D"/>
+    </linearGradient>
+    <linearGradient id="darkFace" x1="0" y1="100" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3F3A30"/>
+      <stop offset="0.55" stop-color="#7A7263"/>
+      <stop offset="1" stop-color="#C9C2B0"/>
+    </linearGradient>
+    <radialGradient id="centerGleam" cx="100" cy="50" r="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- LEFT LOOP — back face (dark, behind) -->
+  <path d="
+    M 100 50
+    C 88 32, 70 22, 48 22
+    C 22 22, 6 36, 6 50
+    C 6 64, 22 78, 48 78
+    C 70 78, 88 68, 100 50
+    L 92 50
+    C 82 64, 66 70, 48 70
+    C 28 70, 16 60, 16 50
+    C 16 40, 28 30, 48 30
+    C 66 30, 82 36, 92 50
+    Z" fill="url(#darkFace)"/>
+
+  <!-- RIGHT LOOP — front face (light, in front) -->
+  <path d="
+    M 100 50
+    C 112 32, 130 22, 152 22
+    C 178 22, 194 36, 194 50
+    C 194 64, 178 78, 152 78
+    C 130 78, 112 68, 100 50
+    L 108 50
+    C 118 64, 134 70, 152 70
+    C 172 70, 184 60, 184 50
+    C 184 40, 172 30, 152 30
+    C 134 30, 118 36, 108 50
+    Z" fill="url(#lightFace)"/>
+
+  <!-- TWIST in center: small triangle wedge showing the ribbon flip -->
+  <path d="M 92 50 L 100 42 L 108 50 L 100 58 Z" fill="url(#darkFace)"/>
+  <path d="M 100 42 L 108 50 L 100 50 Z" fill="url(#lightFace)" opacity="0.85"/>
+
+  <!-- Center highlight gleam -->
+  <ellipse cx="100" cy="50" rx="12" ry="8" fill="url(#centerGleam)"/>
+
+  <!-- Subtle outer rim shading -->
+  <path d="M 6 50 C 6 36, 22 22, 48 22 C 70 22, 88 32, 100 50 C 88 68, 70 78, 48 78 C 22 78, 6 64, 6 50 Z"
+        fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="0.5"/>
+  <path d="M 100 50 C 112 32, 130 22, 152 22 C 178 22, 194 36, 194 50 C 194 64, 178 78, 152 78 C 130 78, 112 68, 100 50 Z"
+        fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="0.5"/>
+</svg>

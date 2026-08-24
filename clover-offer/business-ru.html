@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Infinity Pay × Clover — Предложение для вашего бизнеса</title>
+<style>
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-400.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-500.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-600.woff2') format('woff2'); font-weight:600; }
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-700.woff2') format('woff2'); font-weight:700; }
+  @font-face { font-family:'Inter'; src:url('assets/fonts/inter-800.woff2') format('woff2'); font-weight:800; }
+
+  :root{
+    --bg:#0f0f0f; --surface:#161614; --surface-2:#1c1c1a; --surface-3:#232320;
+    --border:#2b2b28; --border-2:#3a3a36;
+    --cream:#EFE9DC; --cream-dim:#D9D3C5;
+    --muted:#9A958A; --dim:#6d675d;
+    --gold:#D4B475; --gold-soft:rgba(212,180,117,.14);
+    --green:#7FB77E; --green-soft:rgba(127,183,126,.12);
+    --red:#C66A5A; --red-soft:rgba(198,106,90,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html,body{background:#000;}
+  body{font-family:'Inter',-apple-system,sans-serif;color:var(--cream);}
+
+  @page{size:13.333in 7.5in;margin:0;}
+  .slide{
+    width:1280px;height:720px;position:relative;overflow:hidden;
+    background:var(--bg);page-break-after:always;break-after:page;
+    padding:60px 72px 64px;
+  }
+  .slide:last-child{page-break-after:auto;}
+
+  .glow-tr{position:absolute;top:-220px;right:-180px;width:760px;height:620px;
+    background:radial-gradient(ellipse at center,rgba(212,180,117,.10),transparent 65%);pointer-events:none;}
+  .glow-bl{position:absolute;bottom:-260px;left:-200px;width:760px;height:620px;
+    background:radial-gradient(ellipse at center,rgba(239,233,220,.05),transparent 65%);pointer-events:none;}
+  .footer{
+    position:absolute;left:72px;right:72px;bottom:26px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10.5px;letter-spacing:.16em;color:var(--dim);font-weight:600;text-transform:uppercase;
+  }
+  .footer .pg{color:var(--gold);}
+  .eyebrow{
+    font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);display:inline-block;}
+  h1{font-size:50px;font-weight:800;letter-spacing:-0.03em;line-height:1.08;}
+  h2{font-size:36px;font-weight:800;letter-spacing:-0.025em;line-height:1.12;margin-bottom:10px;}
+  .sub{font-size:16px;line-height:1.55;color:var(--muted);font-weight:400;}
+  .gold{color:var(--gold);} .green{color:var(--green);} .red{color:var(--red);}
+
+  .brandline{display:flex;align-items:center;gap:12px;}
+  .brandline svg{width:46px;height:23px;}
+  .brandline .word{font-size:13px;font-weight:800;letter-spacing:.24em;color:var(--cream);}
+  .brandline .x{color:var(--dim);font-weight:500;letter-spacing:.1em;font-size:11px;}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-2);
+    border-radius:100px;padding:9px 16px;font-size:13px;font-weight:600;color:var(--cream-dim);
+    background:var(--surface);
+  }
+  .chip b{color:var(--gold);font-weight:700;}
+  .check{color:var(--green);font-weight:800;}
+
+  .cover{padding:54px 72px 60px;}
+  .cover-top{display:flex;justify-content:space-between;align-items:center;}
+  .cover-tag{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:600;text-transform:uppercase;}
+  .cover-main{margin-top:80px;max-width:690px;position:relative;z-index:2;}
+  .cover h1{font-size:52px;}
+  .cover .sub{margin-top:20px;max-width:570px;font-size:16.5px;}
+  .cover-chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;}
+  .cover-devices{position:absolute;right:-40px;bottom:84px;width:640px;z-index:1;
+    filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));}
+  .cover-contact{
+    position:absolute;left:72px;right:72px;bottom:0;height:64px;border-top:1px solid var(--border);
+    display:flex;align-items:center;gap:28px;font-size:13.5px;color:var(--muted);font-weight:500;
+  }
+  .cover-contact b{color:var(--cream);font-weight:700;}
+  .cover-contact .dot{width:4px;height:4px;border-radius:50%;background:var(--gold);}
+
+  .who-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;margin-top:30px;align-items:start;}
+  .who-grid p{font-size:15.5px;line-height:1.6;color:var(--cream-dim);margin-bottom:16px;}
+  .who-grid p b{color:var(--cream);}
+  .mission{border-left:2px solid var(--gold);padding:4px 0 4px 18px;color:var(--gold);
+    font-size:16px;font-weight:600;line-height:1.5;margin-top:22px;}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{padding:24px 22px;}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-0.02em;color:var(--gold);}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4;font-weight:500;}
+
+  .vert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;}
+  .vert{padding:24px 24px 22px;}
+  .vert .ic{width:42px;height:42px;border-radius:10px;background:var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .vert .ic svg{width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .vert h3{font-size:16px;font-weight:700;letter-spacing:-0.01em;margin-bottom:7px;}
+  .vert p{font-size:12.5px;line-height:1.5;color:var(--muted);}
+
+  .dev-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:46px;margin-top:30px;align-items:center;}
+  .dev-rows{display:flex;flex-direction:column;gap:12px;}
+  .dev-row{display:flex;gap:16px;align-items:flex-start;padding:17px 20px;}
+  .dev-row .tag{min-width:46px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;
+    color:var(--gold);border:1px solid rgba(212,180,117,.5);border-radius:7px;padding:5px 7px;margin-top:2px;text-transform:uppercase;}
+  .dev-row .tt{font-size:15px;font-weight:700;color:var(--cream);}
+  .dev-row .dd{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;}
+  .dev-img{width:100%;filter:drop-shadow(0 26px 52px rgba(0,0,0,.55));}
+
+  .dfy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;}
+  .dfy{padding:22px 22px 20px;}
+  .dfy .num{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.14em;margin-bottom:10px;}
+  .dfy h3{font-size:16px;font-weight:700;margin-bottom:7px;letter-spacing:-0.01em;}
+  .dfy p{font-size:12.5px;line-height:1.5;color:var(--muted);}
+  .timeline{display:flex;align-items:center;gap:0;margin-top:24px;}
+  .tl-step{flex:1;display:flex;align-items:center;gap:14px;}
+  .tl-badge{min-width:74px;text-align:center;border:1px solid var(--gold);color:var(--gold);white-space:nowrap;
+    border-radius:100px;font-size:11px;font-weight:800;letter-spacing:.06em;padding:7px 12px;text-transform:uppercase;}
+  .tl-step .t{font-size:12.5px;color:var(--cream-dim);font-weight:600;line-height:1.35;}
+  .tl-arrow{color:var(--dim);font-size:18px;padding:0 14px;}
+
+  .sup-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;margin-top:8px;align-items:center;}
+  .sup-big{font-size:124px;font-weight:800;letter-spacing:-0.04em;color:var(--gold);line-height:1;}
+  .sup-bigsub{font-size:18px;color:var(--cream);font-weight:700;margin-top:8px;letter-spacing:-0.01em;}
+  .sup-quote{margin-top:28px;border-left:2px solid var(--gold);padding-left:18px;
+    font-size:15px;line-height:1.55;color:var(--cream-dim);font-style:italic;}
+  .sup-quote .by{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+  .sup-list{display:grid;grid-template-columns:1fr;gap:11px;}
+  .sup-item{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;}
+  .sup-item .check{font-size:15px;margin-top:1px;}
+  .sup-item .tt{font-size:14px;font-weight:700;color:var(--cream);}
+  .sup-item .dd{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45;}
+
+  .switch-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;margin-top:28px;align-items:start;}
+  .switch-list{display:grid;grid-template-columns:1fr;gap:13px;}
+  .switch-list .row{display:flex;gap:13px;font-size:14.5px;color:var(--cream-dim);line-height:1.45;font-weight:500;}
+  .callout{background:var(--green-soft);border:1px solid rgba(127,183,126,.35);border-radius:14px;
+    padding:28px 26px;font-size:18px;font-weight:700;line-height:1.5;color:var(--cream);letter-spacing:-0.01em;}
+  .callout .green{display:block;margin-top:14px;font-size:13.5px;font-weight:600;}
+
+  .money-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;}
+  .money-col{border-radius:16px;padding:28px 28px 24px;}
+  .money-col.bad{background:var(--red-soft);border:1px solid rgba(198,106,90,.32);}
+  .money-col.good{background:var(--green-soft);border:1px solid rgba(127,183,126,.35);}
+  .money-col h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-bottom:18px;}
+  .money-col.bad h3{color:var(--red);} .money-col.good h3{color:var(--green);}
+  .mrow{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:9px 0;
+    border-bottom:1px dashed rgba(154,149,138,.22);color:var(--cream-dim);}
+  .mrow:last-of-type{border-bottom:none;}
+  .mrow .v{font-weight:700;color:var(--cream);white-space:nowrap;}
+  .mtotal{margin-top:14px;padding-top:14px;border-top:1px solid rgba(154,149,138,.3);
+    display:flex;justify-content:space-between;align-items:baseline;}
+  .mtotal .l{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .mtotal .v{font-size:28px;font-weight:800;letter-spacing:-0.02em;}
+  .money-col.bad .mtotal .v{color:var(--red);} .money-col.good .mtotal .v{color:var(--green);}
+  .money-note{margin-top:18px;font-size:11.5px;color:var(--dim);line-height:1.5;}
+
+  .price-banner{background:var(--gold-soft);border:1px solid rgba(212,180,117,.4);border-radius:14px;
+    padding:18px 24px;font-size:16px;font-weight:700;color:var(--gold);margin-top:22px;
+    display:flex;align-items:center;gap:14px;}
+  .price-banner .big{font-size:21px;}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px;}
+  .price-card{padding:22px 22px 20px;}
+  .price-card h4{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:14px;}
+  .prow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;color:var(--cream-dim);}
+  .prow .v{font-weight:700;color:var(--cream);white-space:nowrap;}
+  .prow .v.gold{color:var(--gold);}
+  .price-total{margin-top:18px;display:flex;align-items:center;justify-content:space-between;
+    background:var(--surface-2);border:1px solid var(--border-2);border-radius:14px;padding:18px 26px;}
+  .price-total .l{font-size:13.5px;color:var(--muted);font-weight:600;}
+  .price-total .v{font-size:30px;font-weight:800;color:var(--gold);letter-spacing:-0.02em;}
+  .price-total .v small{font-size:14px;color:var(--muted);font-weight:600;}
+
+  .zero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;margin-top:24px;align-items:start;}
+  .zero-steps{display:flex;flex-direction:column;gap:12px;}
+  .zstep{display:flex;gap:16px;align-items:flex-start;padding:15px 18px;}
+  .zstep .n{min-width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
+  .zstep .t{font-size:14px;color:var(--cream-dim);line-height:1.5;padding-top:4px;}
+  .zstep .t b{color:var(--cream);}
+  .save-card{background:var(--gold-soft);border:1px solid rgba(212,180,117,.4);border-radius:16px;padding:28px;}
+  .save-card .l{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;}
+  .save-card .big{font-size:58px;font-weight:800;color:var(--gold);letter-spacing:-0.03em;margin:10px 0 4px;}
+  .save-card .d{font-size:13.5px;color:var(--cream-dim);line-height:1.55;}
+  .save-math{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(212,180,117,.35);font-size:13px;color:var(--muted);line-height:1.7;}
+  .save-math b{color:var(--cream);}
+
+  .mgmt-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;margin-top:24px;align-items:center;}
+  .mgmt-list{display:flex;flex-direction:column;gap:12px;}
+  .mgmt-list .row{display:flex;gap:13px;font-size:14.5px;color:var(--cream-dim);line-height:1.5;font-weight:500;align-items:flex-start;}
+  .phone-frame{border-radius:18px;overflow:hidden;border:1px solid var(--border-2);line-height:0;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);}
+  .phone-frame img{width:100%;display:block;}
+  .phone-cap{margin-top:16px;display:flex;justify-content:center;}
+
+  .off-grid{display:grid;grid-template-columns:1fr .95fr;gap:44px;margin-top:24px;align-items:center;}
+
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:28px;font-size:14px;}
+  table.cmp th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--muted);
+    text-align:left;padding:12px 18px;border-bottom:1px solid var(--border-2);}
+  table.cmp th.c{text-align:center;}
+  table.cmp th.us{color:var(--gold);}
+  table.cmp td{padding:11px 18px;border-bottom:1px solid var(--border);color:var(--cream-dim);font-weight:500;}
+  table.cmp td.c{text-align:center;font-weight:800;}
+  table.cmp tr:last-child td{border-bottom:none;}
+  table.cmp td.us{background:rgba(212,180,117,.05);}
+  table.cmp th.us-h{background:rgba(212,180,117,.05);border-radius:12px 12px 0 0;}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;}
+  .tile{padding:28px 26px;}
+  .tile .vol{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800;}
+  .tile .amt{font-size:38px;font-weight:800;color:var(--gold);letter-spacing:-0.03em;margin:12px 0 4px;}
+  .tile .per{font-size:13px;color:var(--cream-dim);font-weight:600;}
+  .tile .d{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5;}
+  .proof{margin-top:18px;background:var(--green-soft);border:1px solid rgba(127,183,126,.32);border-radius:14px;
+    padding:22px 26px;font-size:14px;line-height:1.6;color:var(--cream-dim);}
+  .proof b{color:var(--cream);}
+
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;}
+  .faq{padding:22px 24px 20px;}
+  .faq .q{font-size:15.5px;font-weight:700;letter-spacing:-0.01em;margin-bottom:8px;}
+  .faq .a{font-size:13px;line-height:1.55;color:var(--muted);}
+  .faq .a b{color:var(--cream-dim);}
+
+  .cta{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:40px;}
+  .cta h1{font-size:50px;max-width:780px;}
+  .cta .sub{margin-top:18px;font-size:16.5px;max-width:620px;}
+  .cta-card{margin-top:38px;display:flex;gap:0;align-items:stretch;}
+  .cta-cell{padding:22px 30px;border:1px solid var(--border-2);border-right:none;background:var(--surface);}
+  .cta-cell:first-child{border-radius:14px 0 0 14px;}
+  .cta-cell:last-child{border-right:1px solid var(--border-2);border-radius:0 14px 14px 0;}
+  .cta-cell .l{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:7px;}
+  .cta-cell .v{font-size:16.5px;font-weight:700;color:var(--cream);}
+  .cta-cell .v.gold{color:var(--gold);}
+  .disclaimer{position:absolute;left:72px;right:72px;bottom:54px;font-size:10px;color:var(--dim);line-height:1.5;}
+  .cta-devices{position:absolute;right:-30px;bottom:120px;width:500px;opacity:.92;
+    filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));}
+</style>
+</head>
+<body>
+
+<!-- ════════ СЛАЙД 1 · ОБЛОЖКА ════════ -->
+<div class="slide cover">
+  <div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="cover-top">
+    <div class="brandline">
+      <svg viewBox="0 0 200 100"><defs>
+        <linearGradient id="lf1" x1="0" y1="0" x2="200" y2="100" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#F5F1E6"/><stop offset="0.45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B5AE9D"/></linearGradient>
+        <linearGradient id="df1" x1="0" y1="100" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#3F3A30"/><stop offset="0.55" stop-color="#7A7263"/><stop offset="1" stop-color="#C9C2B0"/></linearGradient>
+      </defs>
+      <path d="M 100 50 C 88 32, 70 22, 48 22 C 22 22, 6 36, 6 50 C 6 64, 22 78, 48 78 C 70 78, 88 68, 100 50 L 92 50 C 82 64, 66 70, 48 70 C 28 70, 16 60, 16 50 C 16 40, 28 30, 48 30 C 66 30, 82 36, 92 50 Z" fill="url(#df1)"/>
+      <path d="M 100 50 C 112 32, 130 22, 152 22 C 178 22, 194 36, 194 50 C 194 64, 178 78, 152 78 C 130 78, 112 68, 100 50 L 108 50 C 118 64, 134 70, 152 70 C 172 70, 184 60, 184 50 C 184 40, 172 30, 152 30 C 134 30, 118 36, 108 50 Z" fill="url(#lf1)"/>
+      <path d="M 92 50 L 100 42 L 108 50 L 100 58 Z" fill="url(#df1)"/></svg>
+      <span class="word">INFINITY&nbsp;PAY</span>
+      <span class="x">×&nbsp;&nbsp;CLOVER<sup>®</sup>&nbsp;POS</span>
+    </div>
+    <div class="cover-tag">Коммерческое предложение · 2026</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="eyebrow">POS и платежи для локального бизнеса</div>
+    <h1>Всё, что нужно вашему бизнесу.<br><span class="gold">Настроим сами. Поддержка 24/7.</span></h1>
+    <div class="sub">Автосервисы и трак-репейр, боди-шопы, салоны, магазины, услуги — Clover POS привезём, установим, загрузим ваши цены и будем на связи круглосуточно.</div>
+    <div class="cover-chips">
+      <span class="chip"><b>$0</b>&nbsp;за оборудование в большинстве случаев</span>
+      <span class="chip"><b>0%</b>&nbsp;за процессинг — опция</span>
+      <span class="chip">Переход за&nbsp;<b>1–2 дня</b></span>
+    </div>
+  </div>
+
+  <img class="cover-devices" src="assets/clover-lineup.png" alt="Линейка Clover">
+
+  <div class="cover-contact">
+    <span><b>Шамс Розиков</b> · Infinity Pay Inc.</span><span class="dot"></span>
+    <span><b>347-883-3577</b> звонок / SMS</span><span class="dot"></span>
+    <span>shams@infinitypay.us</span>
+  </div>
+</div>
+
+<!-- ════════ СЛАЙД 2 · КТО МЫ ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Кто мы</div>
+  <h2>Платёжная команда, которая реально приезжает.</h2>
+  <div class="who-grid">
+    <div>
+      <p><b>Infinity Pay Inc.</b> — независимая платёжная организация для локального бизнеса: от трак-шопов до салонов. Мы работаем на инфраструктуре <b>Tekcard</b> — той же платформе, на которой держатся крупнейшие процессинги США.</p>
+      <p>Мы занимаемся одним делом: ставим <b>Clover POS</b> в бизнесы и делаем так, чтобы касса никогда не была вашей проблемой. Вашим аккаунтом занимается основатель и локальная команда — <b>не колл-центр и не очередь тикетов.</b></p>
+      <div class="mission">Наша миссия: помочь локальному бизнесу оставлять себе больше денег, работать без сбоев и никогда не воевать со своей кассой.</div>
+    </div>
+    <div class="stats">
+      <div class="card stat"><div class="n">840+</div><div class="l">точек по всей стране работают на наших системах</div></div>
+      <div class="card stat"><div class="n">$2M+</div><div class="l">сэкономлено на процессинге за год</div></div>
+      <div class="card stat"><div class="n">24/7</div><div class="l">живая поддержка — звонок, SMS или Telegram</div></div>
+      <div class="card stat"><div class="n">1–2<span style="font-size:19px"> дня</span></div><div class="l">от подписания до полного запуска</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">02</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 3 · ДЛЯ КОГО ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Для кого</div>
+  <h2>Чем бы вы ни занимались — мы это уже настраивали.</h2>
+  <div class="vert-grid">
+    <div class="card vert">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.6 4.9L4 16.3V20h3.7l4.9-4.9a4 4 0 0 0 4.9-5.6l-2.8 2.8-2.1-2.1 2-2z"/></svg></div>
+      <h3>Автосервисы и трак-репейр</h3>
+      <p>Смета → инвойс → оплата в одном потоке. Депозиты за запчасти, платёжные ссылки по SMS для крупных работ, карта на файле.</p>
+    </div>
+    <div class="card vert">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 15l1.5-5A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 15"/><rect x="3" y="15" width="18" height="4" rx="1.4"/><circle cx="7.2" cy="19" r="1.4"/><circle cx="16.8" cy="19" r="1.4"/></svg></div>
+      <h3>Боди-шопы</h3>
+      <p>Большие чеки без больших комиссий — программа 0% особенно выгодна на инвойсах $2–5K. Дедактиблы и поэтапные оплаты.</p>
+    </div>
+    <div class="card vert">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><path d="M9.2 8.6L19 17M9.2 15.4L19 7"/></svg></div>
+      <h3>Салоны и барбершопы</h3>
+      <p>Запись через приложения из App Market, чаевые и комиссии по мастеру, карта на файле — защита от no-show.</p>
+    </div>
+    <div class="card vert">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8l1.2-3.2A1.6 1.6 0 0 1 6.7 4h10.6a1.6 1.6 0 0 1 1.5.8L20 8"/><path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><path d="M9.5 12h5"/></svg></div>
+      <h3>Магазины и маркеты</h3>
+      <p>Склад со штрихкодами, ценники, алерты по остаткам. EBT для подходящих магазинов, проверка возраста встроена.</p>
+    </div>
+    <div class="card vert">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="12" height="9" rx="1.5"/><path d="M14.5 10h4l2.5 3v3h-6.5"/><circle cx="7" cy="18.4" r="1.6"/><circle cx="17.5" cy="18.4" r="1.6"/></svg></div>
+      <h3>Фудтраки и кафе</h3>
+      <p>Clover Flex работает весь день на батарее + LTE. Оффлайн-режим не остановит очередь — где бы вы ни встали.</p>
+    </div>
+    <div class="card vert">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Клининг и выездные услуги</h3>
+      <p>Инвойсы по SMS или email, регулярные списания, оплата у двери клиента через Go или Flex.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">03</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 4 · АППАРАТЫ ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Оборудование</div>
+  <h2>Аппарат под каждую задачу — <span class="gold">в любой комбинации.</span></h2>
+  <div class="dev-grid">
+    <div class="dev-rows">
+      <div class="card dev-row"><span class="tag">Duo</span><div><div class="tt">Clover Station Duo — полноценная касса</div><div class="dd">Два экрана: ваш и клиента. Принтер, денежный ящик — для ресепшена или основной стойки.</div></div></div>
+      <div class="card dev-row"><span class="tag">Mini</span><div><div class="tt">Clover Mini — компактная мощь</div><div class="dd">Полноценный POS в 8 дюймах. Для небольших стоек и ресепшенов.</div></div></div>
+      <div class="card dev-row"><span class="tag">Flex</span><div><div class="tt">Clover Flex — ручной терминал</div><div class="dd">Батарея + LTE. Оплата в боксе, на площадке, у кресла — там, где идёт работа.</div></div></div>
+      <div class="card dev-row"><span class="tag">Go</span><div><div class="tt">Clover Go — карманный ридер</div><div class="dd">Работает в паре с телефоном. Выезды, доставка, мобильные работы.</div></div></div>
+    </div>
+    <div style="text-align:center;">
+      <img class="dev-img" src="assets/clover-lineup.png" alt="Линейка устройств Clover">
+      <div style="margin-top:22px;"><span class="chip">Начните с одного аппарата — <b>добавите в любой момент.</b> Поможем собрать правильный набор.</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">04</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 5 · ВСЁ ЗА ВАС ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Саппорт · часть первая</div>
+  <h2>Мы настраиваем всё. <span class="gold">Вы просто работаете.</span></h2>
+  <div class="sub" style="max-width:780px">Большинство POS-компаний просто присылают коробку. Мы приезжаем сами. Всё, что ниже, делает наша команда — бесплатно, до вашего первого дня на Clover.</div>
+  <div class="dfy-grid">
+    <div class="card dfy"><div class="num">01</div><h3>Доставка и установка</h3><p>Привозим, монтируем, подключаем и настраиваем у вас на месте — без доплат.</p></div>
+    <div class="card dfy"><div class="num">02</div><h3>Полная загрузка каталога</h3><p>Пришлите прайс и список услуг — товары, услуги, SKU и налоги загрузим до запуска.</p></div>
+    <div class="card dfy"><div class="num">03</div><h3>Сотрудники и доступы</h3><p>PIN-коды, роли и уровни доступа для каждого кассира, мастера и менеджера — настроим и объясним.</p></div>
+    <div class="card dfy"><div class="num">04</div><h3>Приложения и интеграции</h3><p>QuickBooks, запись клиентов, лояльность, платёжные ссылки — подключим то, что нужно именно вам.</p></div>
+    <div class="card dfy"><div class="num">05</div><h3>Принтеры и сеть</h3><p>Чековые принтеры, сканеры штрихкодов, денежный ящик, Wi-Fi — тестируем вживую до отъезда.</p></div>
+    <div class="card dfy"><div class="num">06</div><h3>Обучение персонала</h3><p>Обучаем команду лично, на её языке, пока каждый не будет работать уверенно.</p></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-step"><span class="tl-badge">День 0</span><span class="t">Подписали — заказываем и программируем аппараты</span></div>
+    <span class="tl-arrow">→</span>
+    <div class="tl-step"><span class="tl-badge">День 1–2</span><span class="t">Установка, каталог загружен, команда обучена — вы в работе</span></div>
+    <span class="tl-arrow">→</span>
+    <div class="tl-step"><span class="tl-badge">Всегда</span><span class="t">Вы занимаетесь бизнесом — мы кассой, 24/7</span></div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">05</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 6 · САППОРТ 24/7 ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Саппорт · часть вторая</div>
+  <h2>Саппорт, который берёт трубку.</h2>
+  <div class="sup-grid">
+    <div>
+      <div class="sup-big">24/7</div>
+      <div class="sup-bigsub">Звонок · SMS · Telegram — живой человек, каждый раз.</div>
+      <div class="sup-quote">«Терминал забарахлил в пятницу в 9 вечера? Вы звоните — мы отвечаем, и всё работает до следующего клиента. Ради этого мы и существуем.»
+        <span class="by">— Шамс Розиков, основатель Infinity Pay</span>
+      </div>
+    </div>
+    <div class="sup-list">
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">Прямая линия с нашей командой</div><div class="dd">Без очередей 1-800 и чужих скриптов — на звонок отвечают те, кто ставил вам систему.</div></div></div>
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">Удалённый фикс за минуты</div><div class="dd">Большинство проблем решаем по телефону или удалённо. Проблема с железом? Приедем или заменим аппарат.</div></div></div>
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">Цены и каталог — за нас, навсегда</div><div class="dd">Новые услуги, цены, товары: напишите нам — и всё уже в системе. Без доплат.</div></div></div>
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">Диспуты и чарджбеки</div><div class="dd">Помогаем отвечать на чарджбеки и следим за подозрительными транзакциями по вашему счёту.</div></div></div>
+      <div class="card sup-item"><span class="check">✓</span><div><div class="tt">Говорим на вашем языке</div><div class="dd">Русский · английский · испанский · таджикский — поддержка и обучение на языке вашей команды.</div></div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">06</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 7 · ПОЧЕМУ ПЕРЕХОДЯТ ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Почему переходят</div>
+  <h2>Почему бизнесы уходят со Square, Toast и старых POS на Clover.</h2>
+  <div class="switch-grid">
+    <div class="switch-list">
+      <div class="row"><span class="check">✓</span><span><b>Без долгих контрактов</b> и штрафов за расторжение — с нами остаются, потому что работает.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Ниже — или 0% — за процессинг</b> по опциональной surcharge-программе.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Оффлайн-режим + батарея</b> — продажи не останавливаются без света и интернета.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Аппарат под любую задачу</b> — Station Duo, Mini, Flex, Go.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>300+ приложений</b> в Clover App Market — бухгалтерия, запись, склад, лояльность.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Инвойсы, платёжные ссылки и подписки</b> — встроены, без платных модулей.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Личный локальный саппорт 24/7</b> — не просто колл-центр.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Запуск за 1–2 дня</b> — каталог перенесём и команду переобучим сами.</span></div>
+    </div>
+    <div>
+      <div class="callout">
+        Большие процессинги дают вам терминал.<br>Мы даём вам <em>команду</em>.
+        <span class="green">Установка, обучение и живая поддержка 24/7 — включены в каждый аккаунт.</span>
+      </div>
+      <div class="card" style="margin-top:16px;padding:20px 22px;font-size:13.5px;line-height:1.55;color:var(--muted);">
+        <b style="color:var(--gold);">Не уверены?</b> <span style="color:var(--cream-dim);">Пришлите один месячный стейтмент вашего текущего процессинга — покажем точную экономию, строка за строкой. Бесплатно.</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">07</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 8 · МАТЕМАТИКА ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Математика</div>
+  <h2>Сколько вы платите сейчас — и сколько будете с нами.</h2>
+  <div class="money-grid">
+    <div class="money-col bad">
+      <h3>⚠ Обычный месяц на Square / старой POS</h3>
+      <div class="mrow"><span>Процессинг карт (2,6–3,5% + за свайп)</span><span class="v">$650 – $3,500+</span></div>
+      <div class="mrow"><span>Софт POS и доп. модули</span><span class="v">$60 – $300</span></div>
+      <div class="mrow"><span>Инвойсы, онлайн-оплаты (2,9% + 30¢)</span><span class="v">$50 – $200+</span></div>
+      <div class="mrow"><span>Аренда оборудования / выход из контракта</span><span class="v red">скрытые расходы</span></div>
+      <div class="mtotal"><span class="l">Итого в месяц</span><span class="v">$800 – $4,000+</span></div>
+    </div>
+    <div class="money-col good">
+      <h3>✓ Тот же месяц с Infinity Pay</h3>
+      <div class="mrow"><span>Оборудование Clover</span><span class="v green">$0 в большинстве случаев</span></div>
+      <div class="mrow"><span>Софт</span><span class="v">от $14.95</span></div>
+      <div class="mrow"><span>Процессинг с опцией 0%</span><span class="v green">$0 — платит держатель карты</span></div>
+      <div class="mrow"><span>Локи и штрафы за выход</span><span class="v green">нет</span></div>
+      <div class="mtotal"><span class="l">Итого в месяц</span><span class="v">от $45</span></div>
+    </div>
+  </div>
+  <div class="money-note">Цифры — типичные диапазоны владельцев на Square, Toast, Aloha и старых терминалах; ваш стейтмент может отличаться. Бесплатно разберём ваш текущий стейтмент построчно и покажем точную разницу.</div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">08</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 9 · ЦЕНЫ ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Прозрачные цены</div>
+  <h2>Оборудование и софт — без сюрпризов.</h2>
+  <div class="price-banner"><span class="big">★</span><span>В большинстве случаев аппараты — <u>бесплатно</u>. Есть рассрочка, а установка всегда за наш счёт.</span></div>
+  <div class="price-grid">
+    <div class="card price-card">
+      <h4>Оборудование (разово)</h4>
+      <div class="prow"><span>Clover Flex — ручной</span><span class="v">$649</span></div>
+      <div class="prow"><span>Clover Mini — компактный</span><span class="v">$799</span></div>
+      <div class="prow"><span>Station Duo — полная касса</span><span class="v">$1,799</span></div>
+      <div class="prow"><span>С Infinity Pay</span><span class="v gold">$0 в большинстве случаев</span></div>
+    </div>
+    <div class="card price-card">
+      <h4>Софт (в месяц)</h4>
+      <div class="prow"><span>Starter — платежи и база POS</span><span class="v">$14.95</span></div>
+      <div class="prow"><span>Standard — заказы и отчёты</span><span class="v">$54.95</span></div>
+      <div class="prow"><span>Advanced — склад и персонал</span><span class="v">$84.95</span></div>
+      <div class="prow"><span>Настройка, каталог, обучение</span><span class="v gold">включено</span></div>
+    </div>
+    <div class="card price-card">
+      <h4>Интернет (опция)</h4>
+      <div class="prow"><span>Резервный мобильный интернет</span><span class="v">~$30</span></div>
+      <div class="prow"><span>Безлимит (Verizon / T-Mobile)</span><span class="v">—</span></div>
+      <div class="prow"><span>Только если нет стабильного Wi-Fi</span><span class="v">—</span></div>
+      <div class="prow"><span>Настройка сети — наша команда</span><span class="v gold">включено</span></div>
+    </div>
+  </div>
+  <div class="price-total"><span class="l">Реальные примеры — одна стойка от $45/мес · полный сетап с несколькими аппаратами:</span><span class="v">$129 <small>/ месяц</small></span></div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">09</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 10 · 0% ПРОЦЕССИНГ ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Опциональная программа</div>
+  <h2>Оставляйте себе 100% выручки. <span class="gold">0% за процессинг.</span></h2>
+  <div class="zero-grid">
+    <div class="zero-steps">
+      <div class="card zstep"><span class="n">1</span><span class="t"><b>Комиссия карты (2–4%) переносится на клиента</b> небольшим surcharge — прозрачно показано в чеке, полностью легально.</span></div>
+      <div class="card zstep"><span class="n">2</span><span class="t"><b>С наличных доплата не берётся</b> — и всё больше клиентов тихо переходит на кэш.</span></div>
+      <div class="card zstep"><span class="n">3</span><span class="t"><b>Вы оставляете себе каждый доллар выручки.</b> На инвойсах $2–5K это сотни долларов с каждой работы. Хотите классические ставки? Есть оба варианта.</span></div>
+      <div class="card zstep"><span class="n">+</span><span class="t"><b>Бэкенд Tekcard включён:</b> каждая транзакция — карта и наличные — в одном кабинете: отчёты, выплаты, сверка.</span></div>
+    </div>
+    <div class="save-card">
+      <div class="l">Что это значит для вас</div>
+      <div class="big">$36,000</div>
+      <div class="d">обратно в ваш карман каждый год — для бизнеса с оборотом $100K в месяц по картам.</div>
+      <div class="save-math">Оборот по картам: <b>$100,000 / мес</b><br>Типичный процессинг 3%: <b>−$3,000 / мес</b><br>С программой 0%: <b>$0 / мес → $36,000 / год</b><br><span style="color:var(--dim)">Даже при $30K/мес это <b style="color:var(--cream)">$10,800 обратно</b> каждый год.</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">10</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 11 · С ТЕЛЕФОНА ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Для владельца</div>
+  <h2>Управляйте всем бизнесом с телефона.</h2>
+  <div class="mgmt-grid">
+    <div class="mgmt-list">
+      <div class="row"><span class="check">✓</span><span><b>Продажи в реальном времени</b> — каждый чек, возврат и скидка, откуда угодно.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Честный учёт времени</b> — сотрудники отмечаются отпечатком или фото-селфи. Никаких «отметь за меня».</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Чаевые и комиссии считаются сами</b> — по сотруднику, смене или дню.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Мгновенные алерты</b> — войды, возвраты и большие скидки прилетают сразу.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Цены и каталог — удалённо</b> — откуда угодно, в любой момент.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Выгрузка для payroll в один клик</b> — часы и чаевые готовы для бухгалтера.</span></div>
+    </div>
+    <div>
+      <div class="phone-frame"><img src="assets/p10-000.png" alt="Мобильный дашборд Clover"></div>
+      <div class="phone-cap"><span class="chip">Приложение Clover Dashboard — <b>бесплатно</b></span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">11</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 12 · ОФФЛАЙН ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Надёжность</div>
+  <h2>Не теряйте продажи — даже без света и интернета.</h2>
+  <div class="off-grid">
+    <div class="switch-list" style="margin-top:10px">
+      <div class="row"><span class="check">✓</span><span><b>Встроенная батарея</b> — принимайте оплату даже при отключении света.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Оффлайн-режим на каждом аппарате</b> — карты проходят без интернета.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Авто-синхронизация</b> — всё сверится, как только связь вернётся.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Работа не останавливается</b> — чеки, инвойсы, даже учёт смен.</span></div>
+      <div class="row"><span class="check">✓</span><span><b>Создан для полевых условий</b> — выезды, ярмарки, загруженные субботы.</span></div>
+    </div>
+    <div style="text-align:center;">
+      <img src="assets/clover-flex.png" alt="Clover Flex" style="width:360px;filter:drop-shadow(0 28px 56px rgba(0,0,0,.55));">
+      <div style="margin-top:18px;"><span class="chip">Clover Flex — <b>батарея на 8 часов</b>, LTE, помещается в руке</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">12</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 13 · СРАВНЕНИЕ ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Лицом к лицу</div>
+  <h2>Clover с Infinity Pay против остальных.</h2>
+  <table class="cmp">
+    <tr><th>Возможность</th><th class="c us us-h">Clover × Infinity Pay</th><th class="c">Обычный POS-контракт</th></tr>
+    <tr><td>Опция 0% за процессинг</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Опция бесплатного оборудования</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Без долгого контракта и штрафов за выход</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Прозрачные цены</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Личный саппорт 24/7 — отвечает установщик, а не 1-800</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Оффлайн-режим + батарея</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Раздельная оплата: часть кэш + часть карта</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Инвойсы, платёжные ссылки и подписки — встроены</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+    <tr><td>Изменения каталога и цен за нас — бесплатно, навсегда</td><td class="c us green">✓</td><td class="c" style="color:var(--dim)">—</td></tr>
+  </table>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">13</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 14 · ЭКОНОМИЯ ════════ -->
+<div class="slide">
+  <div class="glow-bl"></div>
+  <div class="eyebrow">Экономия</div>
+  <h2>Сколько обычно возвращает переход к нам.</h2>
+  <div class="tiles">
+    <div class="card tile">
+      <div class="vol">$30K / мес по картам</div>
+      <div class="amt">$10,800</div>
+      <div class="per">экономии в год</div>
+      <div class="d">Типичный оборот салона, маркета или небольшого шопа.</div>
+    </div>
+    <div class="card tile">
+      <div class="vol">$50K / мес по картам</div>
+      <div class="amt">$18,000</div>
+      <div class="per">экономии в год</div>
+      <div class="d">Типичный загруженный автосервис или салон на несколько кресел.</div>
+    </div>
+    <div class="card tile">
+      <div class="vol">$100K / мес по картам</div>
+      <div class="amt">$36,000</div>
+      <div class="per">экономии в год</div>
+      <div class="d">Типичный оборот боди-шопа или трак-репейра.</div>
+    </div>
+  </div>
+  <div class="proof"><b>Это работает:</b> наши мерчанты Ochag Bar &amp; Grill и Venice Restaurant (Колорадо) снизили месячные комиссии на <b>$4,430</b> и <b>$11,000</b> после перехода на Clover с нами. С крупными инвойсами ваши цифры могут быть ещё лучше. <span style="color:var(--muted)">Расчёт — по программе 0% при типичной ставке процессинга 3%.</span></div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">14</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 15 · FAQ ════════ -->
+<div class="slide">
+  <div class="glow-tr"></div>
+  <div class="eyebrow">Вопросы владельцев</div>
+  <h2>Частые вопросы</h2>
+  <div class="faq-grid">
+    <div class="card faq"><div class="q">Вы работаете с таким бизнесом, как мой?</div><div class="a"><b>Автосервисы и трак-репейр, боди-шопы, салоны, маркеты, фудтраки, клининг — всё это мы уже настраивали.</b> Если вы принимаете оплату — подгоним Clover под ваш процесс.</div></div>
+    <div class="card faq"><div class="q">Я в контракте с текущим провайдером. Что делать?</div><div class="a">Расскажите условия — <b>возможно, поможем закрыть buyout.</b> Большинство «запертых» владельцев выходят быстрее и дешевле, чем ожидали.</div></div>
+    <div class="card faq"><div class="q">Как быстро можно перейти?</div><div class="a"><b>Обычно 1–2 рабочих дня.</b> Аппараты программируем заранее, каталог загружаем, ставим хоть после закрытия — и тут же обучаем команду.</div></div>
+    <div class="card faq"><div class="q">Вы обучаете команду?</div><div class="a"><b>Да — полный онбординг включён:</b> лично, на русском, английском или испанском. Новых сотрудников потом тоже обучаем бесплатно.</div></div>
+    <div class="card faq"><div class="q">Что-то сломалось в пятницу в 9 вечера. Кому звонить?</div><div class="a"><b>Нам. Тем же людям, что ставили систему.</b> Звонок, SMS или Telegram, 24/7 — фикс удалённо за минуты, или приедем.</div></div>
+    <div class="card faq"><div class="q">Сколько стоит установка?</div><div class="a"><b>Нисколько.</b> Доставка, монтаж, загрузка каталога, интеграции и обучение — включены. В большинстве случаев и аппараты бесплатно.</div></div>
+  </div>
+  <div class="footer"><span>Infinity Pay × Clover</span><span class="pg">15</span></div>
+</div>
+
+<!-- ════════ СЛАЙД 16 · КОНТАКТЫ ════════ -->
+<div class="slide cta">
+  <div class="glow-tr"></div><div class="glow-bl"></div>
+  <div class="brandline" style="position:absolute;top:54px;left:72px;">
+    <svg viewBox="0 0 200 100"><defs>
+      <linearGradient id="lf2" x1="0" y1="0" x2="200" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#F5F1E6"/><stop offset="0.45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B5AE9D"/></linearGradient>
+      <linearGradient id="df2" x1="0" y1="100" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#3F3A30"/><stop offset="0.55" stop-color="#7A7263"/><stop offset="1" stop-color="#C9C2B0"/></linearGradient>
+    </defs>
+    <path d="M 100 50 C 88 32, 70 22, 48 22 C 22 22, 6 36, 6 50 C 6 64, 22 78, 48 78 C 70 78, 88 68, 100 50 L 92 50 C 82 64, 66 70, 48 70 C 28 70, 16 60, 16 50 C 16 40, 28 30, 48 30 C 66 30, 82 36, 92 50 Z" fill="url(#df2)"/>
+    <path d="M 100 50 C 112 32, 130 22, 152 22 C 178 22, 194 36, 194 50 C 194 64, 178 78, 152 78 C 130 78, 112 68, 100 50 L 108 50 C 118 64, 134 70, 152 70 C 172 70, 184 60, 184 50 C 184 40, 172 30, 152 30 C 134 30, 118 36, 108 50 Z" fill="url(#lf2)"/>
+    <path d="M 92 50 L 100 42 L 108 50 L 100 58 Z" fill="url(#df2)"/></svg>
+    <span class="word">INFINITY&nbsp;PAY</span>
+  </div>
+  <div class="eyebrow" style="margin-top:30px">Следующий шаг</div>
+  <h1>Поставим на вашу стойку.<br><span class="gold">Бесплатное демо — 15 минут.</span></h1>
+  <div class="sub">Посмотрите на свои услуги и цены в Clover до того, как принимать решение. Привезём аппарат прямо к вам — или покажем всё за короткий звонок.</div>
+  <div class="cta-card">
+    <div class="cta-cell"><div class="l">Звонок / SMS</div><div class="v gold">347-883-3577</div></div>
+    <div class="cta-cell"><div class="l">Ваш агент</div><div class="v">Шамс Розиков</div></div>
+    <div class="cta-cell"><div class="l">Email</div><div class="v">shams@infinitypay.us</div></div>
+    <div class="cta-cell"><div class="l">Telegram</div><div class="v">@posshams</div></div>
+  </div>
+  <img class="cta-devices" src="assets/clover-station-duo.png" alt="Clover Station Duo">
+  <div class="disclaimer">Название и устройства Clover®: название, логотип и изображения устройств Clover принадлежат Clover Network, Inc., компании Fiserv, и используются в этой презентации в информационных и промо-целях. Примеры экономии иллюстративны; фактический результат зависит от вашего оборота и структуры платежей. Доступность surcharge-программы зависит от правил штата и платёжных систем.</div>
+</div>
+
+</body>
+</html>
